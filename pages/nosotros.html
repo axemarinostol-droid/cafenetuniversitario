@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="Conoce al equipo detrás de Café-Net UCH: estudiantes de Ingeniería de Sistemas comprometidos con digitalizar la cafetería universitaria.">
+  <meta name="keywords" content="nosotros Café-Net UCH, equipo desarrollo web, ingeniería sistemas UCH, proyecto cafetería universitaria">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow">
+  <title>Café-Net UCH · Nosotros</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { display: block; background: var(--cream); }
+
+    /* ══ NAVBAR ══ */
+    .navbar { background: var(--espresso); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 64px; box-shadow: 0 2px 20px rgba(28,10,0,0.25); transition: background .3s; }
+    .navbar.scrolled { background: rgba(28,10,0,0.97); backdrop-filter: blur(8px); }
+    .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .navbar-logo { width: 84px; height: 84px; min-width: 84px; min-height: 84px; border-radius: 18px; background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 10px 28px rgba(28,10,0,0.18); }
+    .navbar-logo img { width: 120%; height: 120%; object-fit: cover; display: block; transform: scale(1.02); }
+    .navbar-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--cream); line-height: 1.1; }
+    .navbar-name small { display: block; font-family: 'DM Sans', sans-serif; font-size: 10px; color: var(--latte); opacity: .65; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; }
+    .navbar-links { display: flex; gap: 4px; align-items: center; }
+    .nav-link { color: rgba(232,201,154,.75); text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 30px; transition: all .2s; display: flex; align-items: center; gap: 6px; }
+    .nav-link:hover { background: rgba(255,255,255,.08); color: var(--latte); }
+    .nav-link.active { color: var(--latte); background: rgba(255,255,255,.08); }
+    .nav-link.btn-nav { background: var(--caramel); color: var(--espresso); font-weight: 700; margin-left: 6px; }
+    .nav-link.btn-nav:hover { filter: brightness(.9); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--latte); font-size: 24px; cursor: pointer; }
+
+    /* ══ HERO ══ */
+    .hero {
+      background: linear-gradient(135deg, #1C0A00 0%, #3B1A08 55%, #5a2d10 100%);
+      padding: 130px 24px 80px;
+      text-align: center; color: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    .hero::before { content:''; position:absolute; top:-80px; left:-80px; width:300px; height:300px; border-radius:50%; background:rgba(196,122,43,.10); }
+    .hero::after  { content:''; position:absolute; bottom:-60px; right:-60px; width:220px; height:220px; border-radius:50%; background:rgba(196,122,43,.08); }
+    .hero-inner { position:relative; z-index:1; max-width:640px; margin:0 auto; }
+    .hero-badge { display:inline-block; background:rgba(196,122,43,.2); border:1.5px solid rgba(196,122,43,.4); color:var(--latte); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 18px; border-radius:30px; margin-bottom:18px; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:48px; font-weight:700; margin-bottom:16px; line-height:1.15; }
+    .hero h1 span { color:var(--caramel); }
+    .hero p { font-size:16px; opacity:.7; line-height:1.75; }
+
+    /* ══ SECCIONES ══ */
+    .section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-badge { display:inline-block; background:rgba(196,122,43,.12); color:var(--caramel); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 16px; border-radius:30px; margin-bottom:12px; }
+    .section-title { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; margin-bottom:12px; }
+    .section-sub { font-size:15px; color:rgba(28,10,0,.55); line-height:1.7; max-width:560px; }
+
+    /* ══ HISTORIA / MISIÓN VISIÓN ══ */
+    .historia-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+    .historia-img {
+      background: linear-gradient(135deg, #1C0A00, #3B1A08);
+      border-radius: 24px; height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 0;
+    }
+    .historia-img img { width:100%; height:100%; object-fit:cover; display:block; border-radius:24px; }
+    .historia-img::before { content:''; position:absolute; top:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:rgba(196,122,43,.15); }
+    .historia-img::after  { content:''; position:absolute; bottom:-30px; left:-30px; width:130px; height:130px; border-radius:50%; background:rgba(196,122,43,.1); }
+    .historia-emoji { font-size:96px; line-height:1; position:relative; z-index:1; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+    .historia-text h2 { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; margin-bottom:16px; }
+    .historia-text p { font-size:14px; color:rgba(28,10,0,.6); line-height:1.8; margin-bottom:14px; }
+    .historia-text .highlight { background:rgba(196,122,43,.1); border-left:4px solid var(--caramel); padding:14px 18px; border-radius:0 10px 10px 0; font-size:14px; color:var(--espresso); font-style:italic; margin:20px 0; }
+
+    /* ══ MISIÓN VISIÓN VALORES ══ */
+    .mvv-section { background: var(--foam); }
+    .mvv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:48px; }
+    .mvv-card {
+      border-radius:20px; padding:30px 24px;
+      text-align:center; transition:transform .25s, box-shadow .25s;
+      display:none;
+    }
+    .mvv-card:hover { transform:translateY(-6px); box-shadow:0 14px 36px rgba(28,10,0,.13); }
+    .mvv-card.mision { background:linear-gradient(135deg,#1C0A00,#3B1A08); color:var(--cream); }
+    .mvv-card.vision  { background:linear-gradient(135deg,#1A3557,#2563a8); color:#fff; }
+    .mvv-card.valores { background:linear-gradient(135deg,#1a3a1a,#2A9D8F); color:#fff; }
+    .mvv-icon { font-size:48px; margin-bottom:16px; display:block; }
+    .mvv-card h3 { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; margin-bottom:12px; }
+    .mvv-card p { font-size:13px; opacity:.8; line-height:1.7; }
+
+    /* ══ EQUIPO ══ */
+    .team-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:22px; margin-top:48px; }
+    .team-card {
+      background:var(--foam); border-radius:20px; padding:28px 20px;
+      text-align:center; box-shadow:0 4px 18px rgba(28,10,0,.08);
+      transition:transform .25s, box-shadow .25s;
+      display:none;
+    }
+    .team-card:hover { transform:translateY(-6px); box-shadow:0 14px 36px rgba(28,10,0,.13); }
+    .team-avatar {
+      width:80px; height:80px; border-radius:50%;
+      margin:0 auto 16px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:36px; font-weight:700;
+      box-shadow:0 4px 16px rgba(28,10,0,.15);
+    }
+    .team-card h4 { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; margin-bottom:4px; }
+    .team-role { font-size:12px; color:var(--caramel); font-weight:700; letter-spacing:.5px; text-transform:uppercase; margin-bottom:10px; }
+    .team-desc { font-size:12px; color:rgba(28,10,0,.5); line-height:1.6; margin-bottom:14px; }
+    .team-skills { display:flex; gap:5px; flex-wrap:wrap; justify-content:center; }
+    .team-skill { background:var(--cream); font-size:10px; font-weight:600; padding:3px 10px; border-radius:20px; color:rgba(28,10,0,.5); }
+
+    /* ══ VALORES ══ */
+    .valores-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-top:40px; }
+    .valor-card {
+      background:var(--foam); border-radius:16px; padding:22px 18px;
+      box-shadow:0 3px 14px rgba(28,10,0,.07);
+      transition:transform .2s, box-shadow .2s;
+      border-top:3px solid var(--caramel);
+      display:none;
+    }
+    .valor-card:hover { transform:translateY(-4px); box-shadow:0 10px 28px rgba(28,10,0,.12); }
+    .valor-icon { font-size:32px; margin-bottom:10px; }
+    .valor-card h4 { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; margin-bottom:6px; }
+    .valor-card p { font-size:12px; color:rgba(28,10,0,.5); line-height:1.6; }
+
+    /* ══ TIMELINE ══ */
+    .timeline-section { background:var(--foam); }
+    .timeline { position:relative; max-width:700px; margin:48px auto 0; }
+    .timeline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:2px; background:linear-gradient(180deg,var(--caramel),rgba(196,122,43,.1)); transform:translateX(-50%); }
+    .timeline-item { display:flex; gap:32px; margin-bottom:40px; position:relative; }
+    .timeline-item:nth-child(odd)  { flex-direction:row; text-align:right; justify-content:flex-end; padding-right:calc(50% + 24px); }
+    .timeline-item:nth-child(even) { flex-direction:row-reverse; text-align:left;  justify-content:flex-end; padding-left:calc(50% + 24px); }
+    .timeline-dot {
+      position:absolute; left:50%; top:8px;
+      width:16px; height:16px; border-radius:50%;
+      background:var(--caramel); border:3px solid var(--foam);
+      box-shadow:0 0 0 3px var(--caramel);
+      transform:translateX(-50%);
+      transition:transform .2s;
+    }
+    .timeline-item:hover .timeline-dot { transform:translateX(-50%) scale(1.4); }
+    .timeline-content { max-width:280px; }
+    .timeline-year { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--caramel); margin-bottom:4px; }
+    .timeline-content h4 { font-size:15px; font-weight:700; margin-bottom:6px; }
+    .timeline-content p { font-size:13px; color:rgba(28,10,0,.55); line-height:1.6; }
+
+    /* ══ CTA ══ */
+    .cta-section { text-align:center; }
+    .cta-box { background:linear-gradient(135deg,var(--caramel),#9a5e1a); border-radius:24px; padding:56px 40px; color:#fff; position:relative; overflow:hidden; max-width:800px; margin:0 auto; }
+    .cta-box::before { content:'☕'; position:absolute; right:40px; bottom:-10px; font-size:100px; opacity:.15; }
+    .cta-box h2 { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; margin-bottom:12px; }
+    .cta-box p { font-size:15px; opacity:.85; margin-bottom:28px; }
+    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .cta-btn { display:inline-flex; align-items:center; gap:8px; padding:13px 28px; border-radius:50px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:700; text-decoration:none; transition:all .2s; }
+    .cta-btn.dark { background:var(--espresso); color:var(--cream); }
+    .cta-btn.dark:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(28,10,0,.3); }
+    .cta-btn.light { background:rgba(255,255,255,.2); color:#fff; border:1.5px solid rgba(255,255,255,.35); }
+    .cta-btn.light:hover { background:rgba(255,255,255,.3); }
+
+    /* ══ FOOTER ══ */
+    .footer { background:var(--espresso); color:var(--latte); padding:40px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; max-width:1100px; margin:0 auto 32px; }
+    .footer-brand p { font-size:13px; opacity:.6; line-height:1.7; margin-top:10px; }
+    .footer-col h4 { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; margin-bottom:12px; color:var(--cream); }
+    .footer-col a { display:block; font-size:13px; color:rgba(232,201,154,.6); text-decoration:none; margin-bottom:7px; transition:color .2s; }
+    .footer-col a:hover { color:var(--caramel); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:18px; text-align:center; font-size:12px; color:rgba(232,201,154,.4); max-width:1100px; margin:0 auto; }
+
+    /* ══ TOAST ══ */
+    .toast { position:fixed; bottom:26px; right:26px; background:var(--espresso); color:var(--cream); padding:13px 20px; border-radius:12px; font-size:13px; font-weight:500; box-shadow:0 8px 30px rgba(28,10,0,.25); z-index:9999; max-width:300px; transform:translateY(80px); opacity:0; transition:all .3s cubic-bezier(.34,1.56,.64,1); }
+    .toast.show { transform:translateY(0); opacity:1; }
+
+    @media(max-width:900px){ .historia-grid{grid-template-columns:1fr;} .historia-img{height:260px;} .mvv-grid{grid-template-columns:1fr;} .footer-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:700px){ .timeline::before{left:20px;} .timeline-item{padding-right:0!important;padding-left:48px!important;flex-direction:row!important;text-align:left!important;justify-content:flex-start!important;} .timeline-dot{left:20px;} }
+    @media(max-width:600px){ .navbar{padding:0 20px;} .navbar-links{display:none;} .navbar-links.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--espresso);padding:16px 20px;gap:4px;} .nav-toggle{display:block;} .hero h1{font-size:30px;} .section{padding:56px 16px;} .footer-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="../index.html" class="navbar-brand">
+      <div class="navbar-logo"><img src="../img/cafenetlogo.png" alt="Logo Café-Net UCH"></div>
+      <div class="navbar-name"><small>UCH · Universitario</small></div>
+    </a>
+    <button class="nav-toggle" id="nav-toggle">☰</button>
+    <div class="navbar-links" id="navbar-links">
+      <a href="../index.html"  class="nav-link">🏠 Inicio</a>
+      <a href="servicios.html" class="nav-link">⚙️ Servicios</a>
+      <a href="nosotros.html"  class="nav-link active">👥 Nosotros</a>
+      <a href="contacto.html"  class="nav-link">📬 Contacto</a>
+      <a href="../index.html"  class="nav-link btn-nav">🚀 Ingresar</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner" id="hero-inner">
+      <div class="hero-badge">👥 Quiénes somos</div>
+      <h1>El equipo detrás<br>de <span>Café-Net UCH</span></h1>
+      <p>Somos estudiantes de la Facultad de Ciencias e Ingeniería de la UCH, apasionados por crear soluciones digitales para nuestra comunidad universitaria.</p>
+    </div>
+  </div>
+
+  <!-- HISTORIA -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="historia-grid">
+        <div class="historia-img" id="historia-img">
+          <img src="../img/uch-campus.jpg" alt="Campus UCH" loading="lazy">
+        </div>
+        <div class="historia-text" id="historia-text">
+          <span class="section-badge">Nuestra historia</span>
+          <h2>De una idea en clase<br>a una solución real</h2>
+          <p>Todo comenzó en el aula de Diseño Web 2026-I. Observamos un problema cotidiano: las largas colas en la cafetería UCH durante los recreos y la falta de un sistema digital para gestionar los pedidos.</p>
+          <p>Decidimos convertir ese problema en nuestro proyecto de curso. Así nació <strong>Café-Net Universitario</strong>, un sistema web completo que digitaliza toda la experiencia de la cafetería del campus.</p>
+          <div class="highlight">"Diseñamos Café-Net pensando en cada estudiante que pierde minutos valiosos esperando su café antes de entrar a clases."</div>
+          <p>Hoy el sistema cuenta con portal para estudiantes, panel para trabajadores, sistema de puntos y módulo de reportes, todo desarrollado con HTML, CSS, JavaScript y jQuery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN VISIÓN VALORES -->
+  <section class="section mvv-section">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-badge">Nuestra identidad</span>
+        <h2 class="section-title" style="text-align:center">Misión, Visión y Valores</h2>
+      </div>
+      <div class="mvv-grid" id="mvv-grid">
+        <div class="mvv-card mision">
+          <span class="mvv-icon">🎯</span>
+          <h3>Misión</h3>
+          <p>Digitalizar y mejorar la experiencia de la cafetería universitaria UCH mediante un sistema web intuitivo que agilice los pedidos, fidelice a los estudiantes y optimice la gestión del personal.</p>
+        </div>
+        <div class="mvv-card vision">
+          <span class="mvv-icon">🔭</span>
+          <h3>Visión</h3>
+          <p>Ser el sistema de cafetería universitaria más completo del Perú, expandiéndonos a otras sedes UCH y sirviendo de modelo para la digitalización de servicios universitarios en todo el país.</p>
+        </div>
+        <div class="mvv-card valores">
+          <span class="mvv-icon">💎</span>
+          <h3>Valores</h3>
+          <p>Innovación constante, trabajo en equipo, compromiso con la comunidad UCH, diseño centrado en el usuario y responsabilidad en cada línea de código que escribimos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="section">
+    <div class="section-inner">
+      <span class="section-badge">Las personas</span>
+      <h2 class="section-title">Nuestro equipo</h2>
+      <p class="section-sub">Estudiantes de Ingeniería de Sistemas e Informática comprometidos con este proyecto.</p>
+      <div class="team-grid" id="team-grid">
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#C47A2B,#9a5e1a)">AX</div>
+          <h4>Axel</h4>
+          <div class="team-role">Desarrollador Principal</div>
+          <p class="team-desc">Responsable del diseño y desarrollo completo del sistema Café-Net UCH.</p>
+          <div class="team-skills"><span class="team-skill">HTML</span><span class="team-skill">CSS</span><span class="team-skill">JavaScript</span><span class="team-skill">jQuery</span></div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#1A3557,#2563a8)">CR</div>
+          <h4>Christopher</h4>
+          <div class="team-role">Desarrollador Frontend</div>
+          <p class="team-desc">Implementa interfaces accesibles y componentes responsivos para una experiencia fluida en móviles y escritorio.</p>
+          <div class="team-skills"><span class="team-skill">HTML</span><span class="team-skill">CSS</span><span class="team-skill">JavaScript</span><span class="team-skill">Responsive</span></div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#1a3a1a,#2A9D8F)">AL</div>
+          <h4>Alexis</h4>
+          <div class="team-role">Analista de Datos</div>
+          <p class="team-desc">Encargado del modelado de datos, limpieza y análisis para generar reportes útiles al equipo y a los administradores.</p>
+          <div class="team-skills"><span class="team-skill">JSON</span><span class="team-skill">AJAX</span><span class="team-skill">SQL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTROS VALORES -->
+  <section class="section" style="background:var(--foam)">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-badge">Lo que nos guía</span>
+        <h2 class="section-title" style="text-align:center">Nuestros principios</h2>
+      </div>
+      <div class="valores-grid" id="valores-grid">
+        <div class="valor-card"><div class="valor-icon">💡</div><h4>Innovación</h4><p>Buscamos soluciones creativas a problemas reales del campus universitario.</p></div>
+        <div class="valor-card"><div class="valor-icon">🤝</div><h4>Colaboración</h4><p>Trabajamos en equipo, combinando fortalezas para crear un mejor producto.</p></div>
+        <div class="valor-card"><div class="valor-icon">👤</div><h4>Usuario primero</h4><p>Cada decisión de diseño parte de las necesidades del estudiante UCH.</p></div>
+        <div class="valor-card"><div class="valor-icon">✅</div><h4>Calidad</h4><p>Código limpio, bien estructurado y probado antes de cada entrega.</p></div>
+        <div class="valor-card"><div class="valor-icon">🌱</div><h4>Aprendizaje</h4><p>Cada bug resuelto y cada feature implementada nos hace mejores desarrolladores.</p></div>
+        <div class="valor-card"><div class="valor-icon">🎓</div><h4>Compromiso UCH</h4><p>Orgullosos de construir algo que beneficia a nuestra propia comunidad universitaria.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section timeline-section">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-badge">Desarrollo del proyecto</span>
+        <h2 class="section-title" style="text-align:center">Nuestro recorrido</h2>
+        <p class="section-sub" style="text-align:center;margin:0 auto 0">Del wireframe a la implementación final.</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Sem. 12</div>
+            <h4>Inicio del proyecto</h4>
+            <p>Formación del equipo, elección del tema: sistema de ventas para la cafetería UCH, wireframe inicial.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Sem. 13</div>
+            <h4>Avance 1 — Estructura HTML</h4>
+            <p>Ficha del proyecto, estructura HTML completa y estilos CSS básicos aplicados en mínimo 3 páginas.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Sem. 14</div>
+            <h4>Avance 2 — Diseño responsivo</h4>
+            <p>Diseño responsivo implementado, animaciones CSS/jQuery, formulario de contacto con validación JavaScript.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Sem. 15</div>
+            <h4>Avance Final</h4>
+            <p>Sitio 100% funcional con JSON/AJAX, informe escrito y PPT de exposición listos para presentar.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent);box-shadow:0 0 0 3px var(--accent)"></div>
+          <div class="timeline-content">
+            <div class="timeline-year" style="color:var(--accent)">Sem. 16</div>
+            <h4>Exposición Final</h4>
+            <p>Presentación oral ante el docente, demostración en vivo del sitio y entrega digital de todos los archivos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="section-inner">
+      <div class="cta-box">
+        <h2>¿Quieres conocer nuestro trabajo? ☕</h2>
+        <p>Ingresa al sistema, explora sus funciones o escríbenos si tienes alguna pregunta sobre el proyecto.</p>
+        <div class="cta-btns">
+          <a href="../index.html" class="cta-btn dark">🚀 Probar el sistema</a>
+          <a href="contacto.html" class="cta-btn light">📬 Contactarnos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;background:var(--caramel);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px">☕</div>
+          <span style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--cream)">Café-Net UCH</span>
+        </div>
+        <p>Sistema de ventas digital para la cafetería universitaria UCH. Hecho con ❤️ para la comunidad.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="servicios.html">⚙️ Servicios</a>
+        <a href="nosotros.html">👥 Nosotros</a>
+        <a href="contacto.html">📬 Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="#">📧 cafenet@uch.edu.pe</a>
+        <a href="#">📞 Anexo 301</a>
+        <a href="#">📍 Los Olivos, Lima</a>
+        <a href="#">🕐 Lun–Vie: 7am–7pm</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Café-Net Universitario · UCH — Facultad de Ciencias e Ingeniería · Diseño Web 2026-I</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg){ const t=$('#toast');t.text(msg).addClass('show');setTimeout(()=>t.removeClass('show'),3200); }
+    $(document).ready(function(){
+
+      // Navbar scroll
+      $(window).on('scroll',function(){ $('#navbar').toggleClass('scrolled',$(this).scrollTop()>30); });
+
+      // Mobile menu
+      $('#nav-toggle').on('click',function(){ $('#navbar-links').toggleClass('open'); });
+
+      // Hero entrada
+      $('#hero-inner').css('opacity',0).animate({opacity:1},900);
+
+      // Historia texto slideDown
+      $('#historia-text').hide().delay(300).slideDown(700);
+
+      // Historia imagen fadeIn
+      $('#historia-img').css('opacity',0).delay(200).animate({opacity:1},800);
+
+      // MVV cards fadeIn escalonado
+      $('#mvv-grid .mvv-card').each(function(i){
+        $(this).delay(i*180).fadeIn(500);
+      });
+
+      // Team cards fadeIn escalonado
+      $('#team-grid .team-card').each(function(i){
+        $(this).delay(i*140).fadeIn(450);
+      });
+
+      // Valores cards fadeIn
+      $('#valores-grid .valor-card').each(function(i){
+        $(this).delay(i*100).fadeIn(400);
+      });
+
+      // Timeline items slideDown
+      $('#timeline .timeline-item').hide().each(function(i){
+        $(this).delay(i*200).slideDown(400);
+      });
+
+      // Hover team cards — efecto avatar scale
+      $('.team-card').on('mouseenter',function(){
+        $(this).find('.team-avatar').stop(true).animate({fontSize:'42px'},150);
+      }).on('mouseleave',function(){
+        $(this).find('.team-avatar').stop(true).animate({fontSize:'36px'},150);
+      });
+
+      // Hover timeline dot pulse
+      $('.timeline-item').on('mouseenter',function(){
+        $(this).find('.timeline-dot').stop(true).css('transform','translateX(-50%) scale(1.5)');
+      }).on('mouseleave',function(){
+        $(this).find('.timeline-dot').stop(true).css('transform','translateX(-50%) scale(1)');
+      });
+
+    });
+  </script>
+</body>
+</html>

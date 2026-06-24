@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Inicio Estudiante - Café-Net UCH | Pide tu café sin cola, acumula puntos y canjea recompensas en la UCH.">
+  <meta name="keywords" content="inicio estudiante UCH, cafetería universitaria, pedidos online UCH Los Olivos">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Café-Net UCH · Inicio</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    /* ── WELCOME BANNER ── */
+    .welcome-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, #1C0A00 0%, #3B1A08 60%, #5a2d10 100%);
+      border-radius: 20px; padding: 32px 36px;
+      margin-bottom: 28px; color: #FAF3E8;
+      position: relative; overflow: hidden;
+    }
+    .welcome-banner::before {
+      content: '';
+      position: absolute; top: -40px; right: 120px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(196,122,43,0.15);
+    }
+    .welcome-banner::after {
+      content: '';
+      position: absolute; bottom: -30px; right: 60px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(196,122,43,0.10);
+    }
+    .welcome-text { position: relative; z-index: 1; }
+    .welcome-greeting { font-size: 14px; opacity: .65; margin-bottom: 4px; }
+    .welcome-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 700; line-height: 1;
+      margin-bottom: 8px;
+    }
+    .welcome-sub { font-size: 13px; opacity: .6; }
+    .welcome-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .btn-welcome {
+      padding: 9px 20px; border-radius: 30px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 700;
+      cursor: pointer; border: none; text-decoration: none;
+      transition: all .2s; display: inline-block;
+    }
+    .btn-welcome.primary { background: var(--caramel); color: var(--espresso); }
+    .btn-welcome.primary:hover { filter: brightness(.9); transform: translateY(-1px); }
+    .btn-welcome.outline { background: rgba(255,255,255,0.1); color: #FAF3E8; border: 1.5px solid rgba(255,255,255,0.25); }
+    .btn-welcome.outline:hover { background: rgba(255,255,255,0.18); }
+    .welcome-emoji { font-size: 80px; line-height: 1; position: relative; z-index: 1; user-select:none; }
+
+    /* ── STATS ── */
+    .stats-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--foam);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 4px 20px rgba(28,10,0,0.08);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(28,10,0,0.13); }
+    .stat-card::after {
+      content: '';
+      position: absolute; top: -20px; right: -20px;
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--caramel); opacity: .07;
+    }
+    .stat-icon { font-size: 28px; line-height: 1; }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px; font-weight: 700; line-height: 1;
+    }
+    .stat-label { font-size: 12px; color: rgba(28,10,0,0.45); font-weight: 500; }
+    .stat-change { font-size: 11px; font-weight: 600; }
+    .stat-change.up { color: var(--mint); }
+
+    /* ── SECTION TITLE ── */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700;
+    }
+    .section-link {
+      font-size: 13px; color: var(--caramel);
+      font-weight: 600; text-decoration: none;
+      transition: opacity .2s;
+    }
+    .section-link:hover { opacity: .7; }
+
+    /* ── MENU GRID (populares) ── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .menu-card {
+      background: var(--foam);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 4px 16px rgba(28,10,0,0.08);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+      animation: cardIn .4s ease both;
+    }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(28,10,0,0.13); }
+    @keyframes cardIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    .menu-card:nth-child(1){ animation-delay:.05s; }
+    .menu-card:nth-child(2){ animation-delay:.10s; }
+    .menu-card:nth-child(3){ animation-delay:.15s; }
+    .menu-card:nth-child(4){ animation-delay:.20s; }
+
+    .menu-card-img {
+      height: 120px; display: flex; align-items: center;
+      justify-content: center; font-size: 54px; position: relative;
+    }
+    .bg-coffee  { background: linear-gradient(135deg,#f5e0c0,#e8b87a); }
+    .bg-food    { background: linear-gradient(135deg,#fce0d0,#f5a080); }
+    .bg-snack   { background: linear-gradient(135deg,#fef5d0,#f8d878); }
+    .bg-special { background: linear-gradient(135deg,#ead5f5,#c990e8); }
+    .bg-drink   { background: linear-gradient(135deg,#d0f0ec,#80cfca); }
+
+    .menu-card-body { padding: 12px 14px 14px; }
+    .menu-card-category { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); font-weight: 700; margin-bottom: 3px; }
+    .menu-card-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .menu-card-desc { font-size: 11px; color: rgba(28,10,0,0.45); line-height: 1.4; margin-bottom: 10px; }
+    .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .menu-card-price { font-size: 17px; font-weight: 800; color: var(--caramel); }
+    .add-btn {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--espresso); color: var(--cream);
+      border: none; cursor: pointer; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .add-btn:hover { background: var(--caramel); color: var(--espresso); transform: scale(1.15) rotate(90deg); }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, #C47A2B, #9a5e1a);
+      border-radius: 20px; padding: 24px 32px;
+      color: white; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .promo-banner:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(196,122,43,0.4); }
+    .promo-banner::before {
+      content: '';
+      position: absolute; top: -30px; right: 100px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .promo-banner-tag { font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; opacity: .75; margin-bottom: 5px; }
+    .promo-banner-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 5px; }
+    .promo-banner-sub { font-size: 13px; opacity: .85; }
+    .promo-banner-price { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; line-height: 1; }
+    .promo-banner-price small { font-size: 14px; font-weight: 400; opacity: .8; }
+    .promo-banner-emoji { font-size: 56px; line-height: 1; position: relative; z-index: 1; }
+
+    @media (max-width: 900px) {
+      .stats-grid-3 { grid-template-columns: 1fr 1fr; }
+      .welcome-emoji { font-size: 52px; }
+      .welcome-name { font-size: 24px; }
+    }
+    @media (max-width: 600px) {
+      .stats-grid-3 { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .promo-banner-emoji { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">Mi <span>Inicio</span></div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Buscar en el menú..." onclick="location.href='menu.html'">
+      </div>
+      <button class="notif-btn" onclick="showToast('🔔 Sin notificaciones nuevas')">🔔</button>
+    </header>
+
+    <div class="page-content">
+
+      <!-- WELCOME -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <p class="welcome-greeting">¡Buen día,</p>
+          <h2 class="welcome-name" id="welcome-name">Estudiante!</h2>
+          <p class="welcome-sub">¿Qué vas a pedir hoy?</p>
+          <div class="welcome-actions">
+            <a href="menu.html" class="btn-welcome primary">Ver menú</a>
+            <a href="pedidos.html" class="btn-welcome outline">Mis pedidos</a>
+          </div>
+        </div>
+        <div class="welcome-emoji">🎓</div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid-3">
+        <div class="stat-card" onclick="location.href='puntos.html'">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="stat-puntos">—</div>
+          <div class="stat-label">Puntos acumulados</div>
+          <div class="stat-change up">▲ +30 esta semana</div>
+        </div>
+        <div class="stat-card" onclick="location.href='pedidos.html'">
+          <div class="stat-icon">🧾</div>
+          <div class="stat-value">8</div>
+          <div class="stat-label">Pedidos realizados</div>
+          <div class="stat-change up">Este mes</div>
+        </div>
+        <div class="stat-card" onclick="location.href='promociones.html'">
+          <div class="stat-icon">🎁</div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Promos activas</div>
+          <div class="stat-change up">Disponibles hoy</div>
+        </div>
+      </div>
+
+      <!-- POPULARES -->
+      <div class="section-header">
+        <div class="section-title">Populares hoy 🔥</div>
+        <a href="menu.html" class="section-link">Ver todo el menú →</a>
+      </div>
+      <div class="menu-grid" id="populares-grid"></div>
+
+      <!-- PROMO BANNER -->
+      <a href="promociones.html" class="promo-banner">
+        <div>
+          <div class="promo-banner-tag">✨ Oferta del día</div>
+          <div class="promo-banner-title">Café del Día + Pan con huevo</div>
+          <div class="promo-banner-sub">Desayuno ligero y completo para el campus.</div>
+        </div>
+        <div style="text-align:center">
+          <div class="promo-banner-price">S/ 4.50 <small>/ combo</small></div>
+          <div style="font-size:11px;opacity:.7;margin-top:4px">¡Solo hasta las 2pm!</div>
+        </div>
+        <div class="promo-banner-emoji">🎉</div>
+      </a>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/ajax.js"></script>
+  <script src="../../js/sidebar.js"></script>
+  <script>
+    const session = buildSidebar('estudiante', 'inicio');
+    if (session) {
+      document.getElementById('welcome-name').textContent = session.user.nombre + '!';
+      document.getElementById('stat-puntos').textContent  = session.user.puntos;
+    }
+
+    // AJAX: cargar productos populares con imagenes reales
+    cargarProductos(function(productos) {
+      const populares = productos.filter(p => p.popular && p.disponible).slice(0, 4);
+      const grid = document.getElementById('populares-grid');
+      grid.innerHTML = populares.map(p => {
+        const producto = typeof normalizarProducto === 'function' ? normalizarProducto(p) : p;
+        const imagen = producto.imagen || producto.imagenUrl || '';
+        return `
+        <div class="menu-card" onclick="location.href='menu.html'" style="cursor:pointer">
+          <div style="position:relative;height:120px;overflow:hidden">
+            <img src="${imagen}" alt="${producto.nombre || producto.name || ''}"
+              style="width:100%;height:100%;object-fit:cover;transition:transform .4s"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div style="display:none;width:100%;height:120px;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#f5e0c0,#e8b87a)">${producto.emoji}</div>
+            <div style="position:absolute;top:8px;left:8px;background:rgba(196,122,43,0.95);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">🔥 Popular</div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-category">${producto.cat || producto.categoria || ''}</div>
+            <div class="menu-card-name">${producto.nombre || producto.name || ''}</div>
+            <div class="menu-card-desc">${producto.descripcion || producto.desc || ''}</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">S/ ${(producto.precio || producto.price || 0).toFixed(2)}</div>
+              <button class="add-btn" onclick="event.stopPropagation();showToast('🛒 ' + '${producto.nombre || producto.name || ''}' + ' agregado')">+</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      // Zoom hover con JavaScript
+      document.querySelectorAll('.menu-card img').forEach(img => {
+        img.addEventListener('mouseenter', () => { img.style.transform = 'scale(1.08)'; });
+        img.addEventListener('mouseleave', () => { img.style.transform = 'scale(1)'; });
+      });
+    });
+
+    // Fallback sin AJAX (por si acaso)
+    const CAT_BG = { bebida:'bg-coffee', comida:'bg-food', snack:'bg-snack', especial:'bg-special' };
+    if (false) document.getElementById('populares-grid').innerHTML = MENU_DATA
+      .filter(p => p.available).slice(0, 4).map(p => `
+        <div class="menu-card" onclick="location.href='menu.html'">
+          <div class="menu-card-img ${CAT_BG[p.cat]||'bg-drink'}">${p.emoji}</div>
+          <div class="menu-card-body">
+            <div class="menu-card-category">${p.cat}</div>
+            <div class="menu-card-name">${p.name}</div>
+            <div class="menu-card-desc">${p.desc}</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">S/ ${p.price.toFixed(2)}</div>
+              <button class="add-btn" onclick="event.stopPropagation();showToast('🛒 ${p.name} agregado')">+</button>
+            </div>
+          </div>
+        </div>`).join('');
+  </script>
+</body>
+</html>

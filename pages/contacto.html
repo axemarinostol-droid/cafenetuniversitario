@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contáctanos en Café-Net UCH. Preguntas, sugerencias o reportes. Te respondemos en menos de 24 horas hábiles.">
+  <meta name="keywords" content="contacto Café-Net UCH, soporte cafetería universitaria, ayuda sistema pedidos UCH">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow">
+  <title>Café-Net UCH · Contacto</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    /* ══════════════════════════════════
+       LAYOUT GENERAL (sin sidebar)
+    ══════════════════════════════════ */
+    body { display: block; background: var(--cream); }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--espresso);
+      padding: 14px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 20px rgba(28,10,0,0.2);
+    }
+    .navbar-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .navbar-logo {
+      width: 84px; height: 84px;
+      min-width: 84px; min-height: 84px;
+      border-radius: 18px;
+      background: transparent; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; box-shadow: 0 10px 28px rgba(28,10,0,0.18);
+    }
+    .navbar-logo img {
+      width: 120%; height: 120%; object-fit: cover; display: block; transform: scale(1.02);
+    }
+    .navbar-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 700;
+      color: var(--cream);
+    }
+    .navbar-name small {
+      display: block; font-family: 'DM Sans', sans-serif;
+      font-size: 10px; color: var(--latte); opacity: .65;
+      font-weight: 400; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .navbar-links { display: flex; gap: 8px; align-items: center; }
+    .nav-link {
+      color: rgba(232,201,154,.7);
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      padding: 7px 14px; border-radius: 30px;
+      transition: all .2s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.08); color: var(--latte); }
+    .nav-link.active {
+      background: var(--caramel); color: var(--espresso); font-weight: 700;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1C0A00 0%, #3B1A08 60%, #5a2d10 100%);
+      padding: 70px 40px;
+      text-align: center; color: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -60px; left: -60px;
+      width: 250px; height: 250px; border-radius: 50%;
+      background: rgba(196,122,43,.12);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -40px; right: -40px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(196,122,43,.10);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(196,122,43,.25);
+      border: 1.5px solid rgba(196,122,43,.4);
+      color: var(--latte);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 30px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; font-weight: 700;
+      margin-bottom: 14px; line-height: 1.15;
+    }
+    .hero h1 span { color: var(--caramel); }
+    .hero p { font-size: 15px; opacity: .7; line-height: 1.7; }
+
+    /* ── CONTENIDO PRINCIPAL ── */
+    .contact-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 24px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ── INFO CARDS ── */
+    .info-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .info-section p {
+      font-size: 14px; color: rgba(28,10,0,.55);
+      line-height: 1.7; margin-bottom: 28px;
+    }
+    .info-cards { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+    .info-card {
+      background: var(--foam);
+      border-radius: 16px; padding: 18px 20px;
+      display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 4px 16px rgba(28,10,0,.07);
+      transition: transform .2s, box-shadow .2s;
+      cursor: default;
+    }
+    .info-card:hover { transform: translateX(6px); box-shadow: 0 8px 24px rgba(28,10,0,.11); }
+    .info-card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--caramel), #a8651d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .info-card-body strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .info-card-body span { font-size: 12px; color: rgba(28,10,0,.5); }
+
+    /* FAQ accordion */
+    .faq-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700; margin-bottom: 16px;
+    }
+    .faq-item {
+      background: var(--foam);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 10px rgba(28,10,0,.05);
+      overflow: hidden;
+    }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: rgba(196,122,43,.06); }
+    .faq-q .arrow {
+      font-size: 12px;
+      transition: transform .3s ease;
+      color: var(--caramel);
+    }
+    .faq-q.open .arrow { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 18px 14px;
+      font-size: 13px; color: rgba(28,10,0,.6); line-height: 1.6;
+    }
+
+    /* ── FORMULARIO ── */
+    .form-card {
+      background: var(--foam);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(28,10,0,.10);
+      position: sticky; top: 80px;
+    }
+    .form-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-card-sub { font-size: 13px; color: rgba(28,10,0,.5); margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 18px; position: relative; }
+    .form-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700;
+      color: rgba(28,10,0,.55);
+      margin-bottom: 7px;
+      letter-spacing: .4px; text-transform: uppercase;
+    }
+    .form-label .req { color: var(--accent); font-size: 14px; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid rgba(28,10,0,.12);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      background: var(--cream);
+      color: var(--espresso);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 3px rgba(196,122,43,.12);
+    }
+    .form-textarea { resize: vertical; min-height: 110px; }
+
+    /* Estados de validación */
+    .form-input.valid, .form-select.valid, .form-textarea.valid {
+      border-color: var(--mint);
+      background: rgba(42,157,143,.04);
+    }
+    .form-input.invalid, .form-select.invalid, .form-textarea.invalid {
+      border-color: var(--accent);
+      background: rgba(212,83,26,.04);
+    }
+    .field-msg {
+      font-size: 11px; font-weight: 600;
+      margin-top: 5px;
+      min-height: 16px;
+      display: none;
+    }
+    .field-msg.error { color: var(--accent); display: block; }
+    .field-msg.success { color: var(--mint); display: block; }
+
+    /* Icono dentro del campo */
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap .form-input { padding-right: 40px; }
+    .input-icon {
+      position: absolute; right: 13px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px; pointer-events: none;
+      opacity: 0; transition: opacity .2s;
+    }
+    .form-input.valid ~ .input-icon.ok   { opacity: 1; }
+    .form-input.invalid ~ .input-icon.err { opacity: 1; }
+
+    /* Contador de caracteres */
+    .char-counter {
+      font-size: 11px; color: rgba(28,10,0,.35);
+      text-align: right; margin-top: 4px;
+    }
+    .char-counter.warn { color: var(--accent); }
+
+    /* Rating estrellas */
+    .rating-wrap { display: flex; gap: 8px; margin-top: 6px; }
+    .star-btn {
+      font-size: 26px; cursor: pointer;
+      transition: transform .15s;
+      opacity: .4; filter: grayscale(1);
+      background: none; border: none; padding: 0;
+    }
+    .star-btn:hover, .star-btn.selected {
+      opacity: 1; filter: grayscale(0);
+      transform: scale(1.2);
+    }
+
+    /* Checkboxes */
+    .check-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .check-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--caramel);
+      cursor: pointer;
+    }
+
+    /* Botón enviar */
+    .btn-submit {
+      width: 100%; padding: 14px;
+      background: var(--caramel); color: var(--espresso);
+      border: none; border-radius: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 800;
+      cursor: pointer; transition: all .25s;
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover {
+      filter: brightness(.9);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(196,122,43,.4);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled {
+      opacity: .6; cursor: not-allowed;
+      transform: none; box-shadow: none;
+    }
+
+    /* Progress bar de completitud */
+    .form-progress { margin-bottom: 22px; }
+    .form-progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: rgba(28,10,0,.45);
+      margin-bottom: 6px;
+    }
+    .form-progress-bar {
+      height: 5px; background: var(--cream);
+      border-radius: 3px; overflow: hidden;
+    }
+    .form-progress-fill {
+      height: 100%; background: var(--caramel);
+      border-radius: 3px;
+      transition: width .4s ease;
+      width: 0%;
+    }
+
+    /* ── SUCCESS SCREEN ── */
+    .success-screen {
+      display: none;
+      text-align: center; padding: 32px 16px;
+      animation: fadeInUp .5s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--mint), #1a7a6e);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(42,157,143,.3);
+    }
+    .success-screen h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 700; margin-bottom: 8px;
+    }
+    .success-screen p { font-size: 13px; color: rgba(28,10,0,.55); line-height: 1.6; margin-bottom: 20px; }
+    .btn-reset {
+      padding: 10px 24px; background: var(--caramel);
+      color: var(--espresso); border: none; border-radius: 30px;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-reset:hover { filter: brightness(.9); }
+
+    /* ── MAPA / UBICACIÓN ── */
+    .map-section {
+      background: var(--foam);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(28,10,0,.08);
+      margin: 0 auto 56px;
+      max-width: 1100px;
+      margin-left: auto; margin-right: auto;
+    }
+    .map-header {
+      padding: 24px 28px 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700;
+    }
+    .map-sub { padding: 4px 28px 16px; font-size: 13px; color: rgba(28,10,0,.5); }
+    .map-iframe {
+      width: 100%; height: 280px;
+      border: none; display: block;
+      filter: saturate(.8);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--espresso);
+      color: var(--latte);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 13px;
+    }
+    .footer p { opacity: .6; margin-bottom: 4px; }
+    .footer strong { color: var(--caramel); opacity: 1; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 26px; right: 26px;
+      background: var(--espresso); color: var(--cream);
+      padding: 13px 20px; border-radius: 12px;
+      font-size: 13px; font-weight: 500;
+      box-shadow: 0 8px 30px rgba(28,10,0,.25);
+      z-index: 9999; max-width: 300px;
+      transform: translateY(80px); opacity: 0;
+      transition: all .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .form-card { position: static; }
+      .hero h1 { font-size: 30px; }
+    }
+    @media (max-width: 600px) {
+      .navbar { padding: 12px 20px; }
+      .navbar-links { display: none; }
+      .hero { padding: 48px 20px; }
+      .contact-wrapper { padding: 32px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar">
+    <a href="../index.html" class="navbar-brand">
+      <div class="navbar-logo"><img src="../img/cafenetlogo.png" alt="Logo Café-Net UCH"></div>
+      <div class="navbar-name"><small>UCH · Universitario</small></div>
+    </a>
+    <div class="navbar-links">
+      <a href="../index.html" class="nav-link">🏠 Inicio</a>
+      <a href="../index.html" class="nav-link">🎓 Estudiante</a>
+      <a href="../index.html" class="nav-link">👔 Trabajador</a>
+      <a href="contacto.html" class="nav-link active">📬 Contacto</a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">☕ Estamos para ayudarte</div>
+      <h1>Contáctanos y<br><span>cuéntanos todo</span></h1>
+      <p>¿Tienes dudas, sugerencias o problemas con la app?<br>
+         Escríbenos y te responderemos a la brevedad.</p>
+    </div>
+  </section>
+
+  <!-- ══ CONTENIDO ══ -->
+  <div class="contact-wrapper" id="contact-wrapper">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <div class="info-section">
+      <h2>¿Cómo podemos ayudarte? 👋</h2>
+      <p>Nuestro equipo está disponible de lunes a viernes de 7am a 7pm.
+         También puedes visitarnos directamente en la cafetería UCH.</p>
+
+      <div class="info-cards">
+        <div class="info-card" id="card-email">
+          <div class="info-card-icon">📧</div>
+          <div class="info-card-body">
+            <strong>Correo electrónico</strong>
+            <span>cafenet@uch.edu.pe</span>
+          </div>
+        </div>
+        <div class="info-card" id="card-tel">
+          <div class="info-card-icon">📞</div>
+          <div class="info-card-body">
+            <strong>Teléfono / Anexo</strong>
+            <span>Anexo 301 — Cafetería UCH</span>
+          </div>
+        </div>
+        <div class="info-card" id="card-ubicacion">
+          <div class="info-card-icon">📍</div>
+          <div class="info-card-body">
+            <strong>Ubicación</strong>
+            <span>Av. Universitaria 5175, Los Olivos</span>
+          </div>
+        </div>
+        <div class="info-card" id="card-horario">
+          <div class="info-card-icon">🕐</div>
+          <div class="info-card-body">
+            <strong>Horario de atención</strong>
+            <span>Lunes a Viernes: 7:00am – 7:00pm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-title">Preguntas frecuentes</div>
+      <div id="faq-container">
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Cómo creo mi cuenta?</span><span class="arrow">▼</span></div>
+          <div class="faq-a">Ingresa a la app con tu código universitario UCH. Si es tu primera vez, el sistema te registra automáticamente.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Cómo acumulo puntos?</span><span class="arrow">▼</span></div>
+          <div class="faq-a">Cada sol gastado en la cafetería equivale a 1 punto. Los combos especiales otorgan puntos dobles.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Cómo reporto un problema?</span><span class="arrow">▼</span></div>
+          <div class="faq-a">Usa el formulario de esta página seleccionando el asunto "Reporte de error". Te responderemos en menos de 24 horas.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Qué métodos de pago aceptan?</span><span class="arrow">▼</span></div>
+          <div class="faq-a">Aceptamos efectivo, Yape y Plin. Próximamente tarjetas de débito/crédito vía POS.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Puedo cancelar mi pedido?</span><span class="arrow">▼</span></div>
+          <div class="faq-a">Sí, mientras el pedido esté en estado "Pendiente". Una vez en preparación, contacta directamente al personal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: FORMULARIO -->
+    <div class="form-card" id="form-card">
+
+      <!-- Barra de progreso -->
+      <div class="form-progress">
+        <div class="form-progress-label">
+          <span>Completitud del formulario</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="form-progress-bar">
+          <div class="form-progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="form-card-title">Envíanos un mensaje ✉️</div>
+      <div class="form-card-sub">Todos los campos marcados con <span style="color:var(--accent)">*</span> son obligatorios.</div>
+
+      <!-- FORMULARIO -->
+      <form id="contact-form" novalidate>
+
+        <!-- Nombre -->
+        <div class="form-group">
+          <label class="form-label" for="f-nombre">
+            Nombre completo <span class="req">*</span>
+          </label>
+          <div class="input-icon-wrap">
+            <input class="form-input" type="text" id="f-nombre" name="nombre"
+              placeholder="Ej: Ana Torres Ríos" autocomplete="name">
+            <span class="input-icon ok">✅</span>
+            <span class="input-icon err">❌</span>
+          </div>
+          <div class="field-msg" id="msg-nombre"></div>
+        </div>
+
+        <!-- Código UCH -->
+        <div class="form-group">
+          <label class="form-label" for="f-codigo">
+            Código UCH <span class="req">*</span>
+          </label>
+          <div class="input-icon-wrap">
+            <input class="form-input" type="text" id="f-codigo" name="codigo"
+              placeholder="Ej: 2025010006" maxlength="12">
+            <span class="input-icon ok">✅</span>
+            <span class="input-icon err">❌</span>
+          </div>
+          <div class="field-msg" id="msg-codigo"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="f-email">
+            Correo electrónico <span class="req">*</span>
+          </label>
+          <div class="input-icon-wrap">
+            <input class="form-input" type="email" id="f-email" name="email"
+              placeholder="tu@email.com" autocomplete="email">
+            <span class="input-icon ok">✅</span>
+            <span class="input-icon err">❌</span>
+          </div>
+          <div class="field-msg" id="msg-email"></div>
+        </div>
+
+        <!-- Teléfono (opcional) -->
+        <div class="form-group">
+          <label class="form-label" for="f-telefono">Teléfono</label>
+          <div class="input-icon-wrap">
+            <input class="form-input" type="tel" id="f-telefono" name="telefono"
+              placeholder="9XXXXXXXX" maxlength="9">
+            <span class="input-icon ok">✅</span>
+            <span class="input-icon err">❌</span>
+          </div>
+          <div class="field-msg" id="msg-telefono"></div>
+        </div>
+
+        <!-- Asunto -->
+        <div class="form-group">
+          <label class="form-label" for="f-asunto">
+            Asunto <span class="req">*</span>
+          </label>
+          <select class="form-select" id="f-asunto" name="asunto">
+            <option value="">— Selecciona un asunto —</option>
+            <option value="consulta">💬 Consulta general</option>
+            <option value="pedido">🧾 Problema con un pedido</option>
+            <option value="puntos">⭐ Dudas sobre puntos</option>
+            <option value="promo">🎁 Información de promociones</option>
+            <option value="error">🐛 Reporte de error en la app</option>
+            <option value="sugerencia">💡 Sugerencia o mejora</option>
+            <option value="otro">📌 Otro</option>
+          </select>
+          <div class="field-msg" id="msg-asunto"></div>
+        </div>
+
+        <!-- Mensaje -->
+        <div class="form-group">
+          <label class="form-label" for="f-mensaje">
+            Mensaje <span class="req">*</span>
+          </label>
+          <textarea class="form-textarea" id="f-mensaje" name="mensaje"
+            placeholder="Describe tu consulta con el mayor detalle posible..." maxlength="500"></textarea>
+          <div class="char-counter" id="char-counter">0 / 500 caracteres</div>
+          <div class="field-msg" id="msg-mensaje"></div>
+        </div>
+
+        <!-- Calificación -->
+        <div class="form-group">
+          <label class="form-label">¿Cómo calificarías el servicio?</label>
+          <div class="rating-wrap" id="rating-wrap">
+            <button type="button" class="star-btn" data-val="1">⭐</button>
+            <button type="button" class="star-btn" data-val="2">⭐</button>
+            <button type="button" class="star-btn" data-val="3">⭐</button>
+            <button type="button" class="star-btn" data-val="4">⭐</button>
+            <button type="button" class="star-btn" data-val="5">⭐</button>
+          </div>
+          <input type="hidden" id="f-rating" name="rating" value="">
+        </div>
+
+        <!-- Intereses -->
+        <div class="form-group">
+          <label class="form-label">¿Qué te interesa mejorar?</label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="interes" value="menu"> 🍽️ Variedad del menú</label>
+            <label class="check-item"><input type="checkbox" name="interes" value="precios"> 💰 Precios</label>
+            <label class="check-item"><input type="checkbox" name="interes" value="app"> 📱 Funciones de la app</label>
+            <label class="check-item"><input type="checkbox" name="interes" value="atencion"> 👥 Atención al cliente</label>
+            <label class="check-item"><input type="checkbox" name="interes" value="puntos"> ⭐ Sistema de puntos</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">
+          <span id="btn-text">📬 Enviar mensaje</span>
+        </button>
+
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon">✅</div>
+        <h3>¡Mensaje enviado!</h3>
+        <p>Gracias por contactarnos. Te responderemos a tu correo electrónico en un plazo máximo de <strong>24 horas hábiles</strong>.</p>
+        <p style="font-size:12px;color:rgba(28,10,0,.4)">Número de ticket: <strong id="ticket-num">#0000</strong></p>
+        <button class="btn-reset" id="btn-reset">Enviar otro mensaje</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ UBICACIÓN (sin Google Maps) ══ -->
+  <div style="padding: 0 24px; max-width:1100px; margin: 0 auto 56px;">
+    <div class="map-section">
+      <div class="map-header">📍 ¿Dónde estamos?</div>
+      <div class="map-sub">Universidad de Ciencias y Humanidades — Av. Universitaria 5175, Los Olivos, Lima</div>
+      <div class="card" style="margin-top:12px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <div style="font-weight:700;margin-bottom:6px">Visítanos</div>
+          <div style="font-size:13px;color:rgba(28,10,0,.6)">Av. Universitaria 5175, Los Olivos, Lima — Cafetería UCH</div>
+        </div>
+        <div style="min-width:180px;text-align:right">
+          <a href="https://www.google.com/maps/place/Universidad+de+Ciencias+y+Humanidades" target="_blank" class="btn btn-ghost">Abrir en Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <p><strong>Café-Net Universitario</strong> — Universidad de Ciencias y Humanidades</p>
+    <p>Av. Universitaria 5175, Los Olivos, Lima · cafenet@uch.edu.pe</p>
+    <p style="margin-top:8px;font-size:11px">© 2025 UCH · Proyecto de Diseño Web — Semana 14</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  $(document).ready(function () {
+
+    /* ════════════════════════════════
+       JQUERY: Efectos visuales
+    ════════════════════════════════ */
+
+    // Efecto fadeIn escalonado en info cards
+    $('.info-card').hide().each(function (i) {
+      $(this).delay(i * 120).fadeIn(500);
+    });
+
+    // FAQ accordion con slideToggle
+    $('.faq-q').on('click', function () {
+      const $answer = $(this).next('.faq-a');
+      const $arrow  = $(this).find('.arrow');
+      // Cerrar otros
+      $('.faq-a').not($answer).slideUp(250);
+      $('.faq-q').not(this).removeClass('open');
+      // Toggle actual
+      $answer.slideToggle(280);
+      $(this).toggleClass('open');
+    });
+
+    // Hover en info cards: pulso con jQuery
+    $('.info-card').on('mouseenter', function () {
+      $(this).find('.info-card-icon').stop(true).animate({ fontSize: '26px' }, 150);
+    }).on('mouseleave', function () {
+      $(this).find('.info-card-icon').stop(true).animate({ fontSize: '22px' }, 150);
+    });
+
+    // Estrellas de calificación
+    let ratingVal = 0;
+    $('.star-btn').on('click', function () {
+      ratingVal = parseInt($(this).data('val'));
+      $('#f-rating').val(ratingVal);
+      $('.star-btn').each(function () {
+        const v = parseInt($(this).data('val'));
+        $(this).toggleClass('selected', v <= ratingVal);
+      });
+      updateProgress();
+    });
+
+    // Hover estrellas
+    $('.star-btn').on('mouseenter', function () {
+      const hv = parseInt($(this).data('val'));
+      $('.star-btn').each(function () {
+        $(this).css('opacity', parseInt($(this).data('val')) <= hv ? 1 : 0.4);
+      });
+    }).on('mouseleave', function () {
+      $('.star-btn').each(function () {
+        const v = parseInt($(this).data('val'));
+        $(this).css('opacity', v <= ratingVal ? 1 : 0.4);
+      });
+    });
+
+    /* ════════════════════════════════
+       VALIDACIÓN EN TIEMPO REAL
+    ════════════════════════════════ */
+
+    const REQUIRED_FIELDS = ['f-nombre', 'f-codigo', 'f-email', 'f-asunto', 'f-mensaje'];
+
+    // Validadores individuales
+    const validators = {
+      'f-nombre': (v) => {
+        if (!v) return { ok: false, msg: 'El nombre es obligatorio.' };
+        if (v.length < 3) return { ok: false, msg: 'Mínimo 3 caracteres.' };
+        if (!/^[a-záéíóúüñA-ZÁÉÍÓÚÜÑ\s]+$/.test(v)) return { ok: false, msg: 'Solo letras y espacios.' };
+        return { ok: true, msg: '¡Nombre válido!' };
+      },
+      'f-codigo': (v) => {
+        if (!v) return { ok: false, msg: 'El código UCH es obligatorio.' };
+        if (!/^\d{6,12}$/.test(v) && v.toLowerCase() !== 'demo' && !/^t\d{3}$/i.test(v))
+          return { ok: false, msg: 'Código inválido (ej: 2025010006).' };
+        return { ok: true, msg: '¡Código válido!' };
+      },
+      'f-email': (v) => {
+        if (!v) return { ok: false, msg: 'El correo es obligatorio.' };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return { ok: false, msg: 'Correo inválido.' };
+        return { ok: true, msg: '¡Correo válido!' };
+      },
+      'f-telefono': (v) => {
+        if (!v) return { ok: true, msg: '' }; // opcional
+        if (!/^9\d{8}$/.test(v)) return { ok: false, msg: 'Debe empezar con 9 y tener 9 dígitos.' };
+        return { ok: true, msg: '¡Teléfono válido!' };
+      },
+      'f-asunto': (v) => {
+        if (!v) return { ok: false, msg: 'Selecciona un asunto.' };
+        return { ok: true, msg: '' };
+      },
+      'f-mensaje': (v) => {
+        if (!v) return { ok: false, msg: 'El mensaje es obligatorio.' };
+        if (v.length < 10) return { ok: false, msg: `Mínimo 10 caracteres (faltan ${10 - v.length}).` };
+        return { ok: true, msg: '✓ Mensaje listo.' };
+      },
+    };
+
+    function validateField(id) {
+      const $el  = $('#' + id);
+      const val  = $el.val().trim();
+      const fn   = validators[id];
+      if (!fn) return true;
+      const res  = fn(val);
+      const $msg = $('#msg-' + id.replace('f-', ''));
+
+      $el.removeClass('valid invalid');
+      $msg.removeClass('error success').text('').hide();
+
+      if (val === '' && !REQUIRED_FIELDS.includes(id)) return true;
+
+      if (!res.ok) {
+        $el.addClass('invalid');
+        if (res.msg) $msg.addClass('error').text(res.msg).show();
+        return false;
+      } else {
+        $el.addClass('valid');
+        if (res.msg) $msg.addClass('success').text(res.msg).show();
+        return true;
+      }
+    }
+
+    // Validar al escribir (con debounce)
+    let debounceTimer;
+    $('input, select, textarea').on('input change', function () {
+      const id = $(this).attr('id');
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        validateField(id);
+        updateProgress();
+      }, 400);
+    });
+
+    // Contador de caracteres en textarea
+    $('#f-mensaje').on('input', function () {
+      const len = $(this).val().length;
+      const max = 500;
+      $('#char-counter')
+        .text(len + ' / ' + max + ' caracteres')
+        .toggleClass('warn', len > max * 0.85);
+    });
+
+    // Barra de progreso
+    function updateProgress() {
+      const total = REQUIRED_FIELDS.length;
+      let filled = 0;
+      REQUIRED_FIELDS.forEach(id => {
+        const val = $('#' + id).val().trim();
+        if (val) filled++;
+      });
+      const pct = Math.round((filled / total) * 100);
+      $('#progress-fill').css('width', pct + '%');
+      $('#progress-pct').text(pct + '%');
+    }
+
+    /* ════════════════════════════════
+       ENVÍO DEL FORMULARIO
+    ════════════════════════════════ */
+
+    $('#contact-form').on('submit', function (e) {
+      e.preventDefault();
+
+      // Validar todos los campos requeridos
+      let allOk = true;
+      REQUIRED_FIELDS.forEach(id => {
+        if (!validateField(id)) allOk = false;
+      });
+      // Validar teléfono si tiene valor
+      if ($('#f-telefono').val().trim()) {
+        if (!validateField('f-telefono')) allOk = false;
+      }
+
+      if (!allOk) {
+        // Shake en el botón
+        $('#btn-submit').addClass('shake');
+        setTimeout(() => $('#btn-submit').removeClass('shake'), 500);
+        showToast('⚠️ Corrige los errores antes de enviar');
+        // Scroll al primer error
+        const $firstError = $('.form-input.invalid, .form-select.invalid, .form-textarea.invalid').first();
+        if ($firstError.length) {
+          $('html, body').animate({ scrollTop: $firstError.offset().top - 120 }, 400);
+          $firstError.focus();
+        }
+        return;
+      }
+
+      // Simular envío
+      const $btn = $('#btn-submit');
+      $btn.prop('disabled', true);
+      $('#btn-text').text('⏳ Enviando...');
+
+      setTimeout(() => {
+        const ticketNum = '#' + Math.floor(1000 + Math.random() * 9000);
+        $('#ticket-num').text(ticketNum);
+
+        // Ocultar form y mostrar success con jQuery
+        $('#contact-form').fadeOut(300, function () {
+          $('#success-screen').fadeIn(400);
+        });
+
+        showToast('✅ Mensaje enviado — ' + ticketNum);
+      }, 1800);
+    });
+
+    // Resetear formulario
+    $('#btn-reset').on('click', function () {
+      $('#success-screen').fadeOut(300, function () {
+        $('#contact-form')[0].reset();
+        $('input, select, textarea').removeClass('valid invalid');
+        $('.field-msg').hide().text('');
+        $('#char-counter').text('0 / 500 caracteres');
+        $('#progress-fill').css('width', '0%');
+        $('#progress-pct').text('0%');
+        ratingVal = 0;
+        $('#f-rating').val('');
+        $('.star-btn').removeClass('selected').css('opacity', 0.4);
+        $('#btn-submit').prop('disabled', false);
+        $('#btn-text').text('📬 Enviar mensaje');
+        $('#contact-form').fadeIn(400);
+      });
+    });
+
+    /* ════════════════════════════════
+       TOAST
+    ════════════════════════════════ */
+    window.showToast = function (msg) {
+      const $t = $('#toast');
+      $t.text(msg).addClass('show');
+      setTimeout(() => $t.removeClass('show'), 3200);
+    };
+
+    /* ════════════════════════════════
+       ANIMACIÓN ENTRADA HERO
+    ════════════════════════════════ */
+    $('.hero-content').hide().fadeIn(800);
+
+  }); // end document.ready
+  </script>
+
+  <!-- Google Maps removed to avoid blocked requests (link kept above) -->
+
+  <style>
+    /* Shake animation para botón con error */
+    @keyframes shake {
+      0%,100%{transform:translateX(0);}
+      20%{transform:translateX(-8px);}
+      40%{transform:translateX(8px);}
+      60%{transform:translateX(-6px);}
+      80%{transform:translateX(6px);}
+    }
+    .shake { animation: shake .4s ease; }
+  </style>
+
+</body>
+</html>

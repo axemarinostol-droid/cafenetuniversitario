@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Inventario - Café-Net UCH | Control de stock e insumos de la cafetería universitaria UCH.">
+  <meta name="keywords" content="inventario cafetería UCH, control stock insumos, gestión almacén UCH">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Café-Net UCH · Inventario</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+    .stat-card{background:var(--foam);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(28,10,0,0.08);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;}
+    .stat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(28,10,0,0.13);}
+    .stat-card::after{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:var(--caramel);opacity:.07;}
+    .stat-icon{font-size:28px;line-height:1;}
+    .stat-value{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;line-height:1;}
+    .stat-label{font-size:12px;color:rgba(28,10,0,0.45);}
+    .stat-change{font-size:11px;font-weight:600;}
+    .stat-change.up{color:var(--mint);} .stat-change.down{color:var(--accent);}
+    .alert-banner{background:rgba(212,83,26,0.07);border:1.5px solid rgba(212,83,26,0.2);border-radius:12px;padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:12px;font-size:13px;}
+    .card{background:var(--foam);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(28,10,0,0.08);}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+    .card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
+    .filter-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+    .filter-tab{padding:7px 14px;border-radius:30px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid rgba(28,10,0,0.12);background:transparent;color:rgba(28,10,0,0.55);transition:all .2s;}
+    .filter-tab:hover{border-color:var(--caramel);color:var(--caramel);}
+    .filter-tab.active{background:var(--primary);border-color:var(--primary);color:var(--primary-txt);font-weight:600;}
+    .table-wrap{overflow-x:auto;}
+    table{width:100%;border-collapse:collapse;}
+    thead th{text-align:left;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(28,10,0,0.38);padding:0 13px 14px;border-bottom:1.5px solid rgba(28,10,0,0.07);}
+    tbody tr{transition:background .15s;}
+    tbody tr:hover td{background:var(--cream);}
+    tbody td{padding:13px;font-size:13px;border-bottom:1px solid rgba(28,10,0,0.05);}
+    .status-pill{padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+    .status-pill.paid{background:rgba(42,157,143,0.12);color:var(--mint);}
+    .status-pill.cancelled{background:rgba(212,83,26,0.10);color:var(--accent);}
+    .btn{padding:7px 14px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:5px;}
+    .btn-primary{background:var(--primary);color:var(--primary-txt);}
+    .btn-primary:hover{filter:brightness(.88);}
+    .btn-ghost{background:transparent;color:var(--espresso);border:1.5px solid rgba(28,10,0,.14);}
+    .btn-ghost:hover{background:rgba(28,10,0,.05);}
+    .btn-danger{background:var(--accent);color:#fff;}
+    .btn-danger:hover{filter:brightness(.88);}
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(28,10,0,0.5);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;}
+    .modal-overlay.open{display:flex;}
+    .modal{background:var(--foam);border-radius:20px;padding:30px;width:440px;max-width:92vw;animation:modalIn .3s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes modalIn{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+    .modal-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;}
+    .modal-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+    .modal-close{width:30px;height:30px;border-radius:50%;border:none;background:var(--cream);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+    .modal-close:hover{background:var(--accent);color:#fff;}
+    .form-group{margin-bottom:14px;}
+    .form-label{display:block;font-size:12px;font-weight:600;color:rgba(28,10,0,0.55);margin-bottom:6px;}
+    .form-input{width:100%;padding:10px 13px;border:1.5px solid rgba(28,10,0,0.12);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--cream);color:var(--espresso);outline:none;}
+    .form-input:focus{border-color:var(--caramel);}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">Control de <span>Inventario</span></div>
+      <button class="btn btn-primary" style="padding:9px 18px;font-size:13px" onclick="openModal('modal-insumo')">+ Agregar insumo</button>
+    </header>
+    <div class="page-content">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value" id="cnt-total">—</div><div class="stat-label">Total insumos</div></div>
+        <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="cnt-ok">—</div><div class="stat-label">Stock OK</div><div class="stat-change up">Sin problema</div></div>
+        <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-value" id="cnt-low">—</div><div class="stat-label">Stock bajo</div><div class="stat-change down">Requieren atención</div></div>
+      </div>
+      <div class="alert-banner" id="alert-banner">
+        ⚠️ <span id="alert-text">Cargando...</span>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Insumos registrados</div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="setFilter('all',this)">Todos</button>
+            <button class="filter-tab" onclick="setFilter('low',this)">⚠️ Bajo stock</button>
+            <button class="filter-tab" onclick="setFilter('ok',this)">✅ OK</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Insumo</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Unidad</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modal-insumo">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Agregar Insumo</div>
+        <button class="modal-close" onclick="closeModal('modal-insumo')">✕</button>
+      </div>
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="i-name" placeholder="Ej: Café en grano"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Categoría</label>
+          <select class="form-input" id="i-cat"><option>Insumo</option><option>Lácteo</option><option>Panadería</option><option>Relleno</option><option>Descartable</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Unidad</label>
+          <select class="form-input" id="i-unit"><option>kg</option><option>L</option><option>und</option><option>g</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Stock actual</label><input class="form-input" type="number" id="i-stock" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Stock mínimo</label><input class="form-input" type="number" id="i-min" placeholder="0"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-ghost" onclick="closeModal('modal-insumo')" style="flex:1;justify-content:center">Cancelar</button>
+        <button class="btn btn-primary" onclick="addInsumo()" style="flex:2;justify-content:center;padding:10px">✓ Agregar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/sidebar.js"></script>
+  <script>
+    buildSidebar('trabajador','inventario');
+    let filter='all';
+    function renderInv(){
+      document.getElementById('cnt-total').textContent=INVENTORY.length;
+      const okC=INVENTORY.filter(i=>i.status==='ok').length;
+      const lowC=INVENTORY.filter(i=>i.status==='low').length;
+      document.getElementById('cnt-ok').textContent=okC;
+      document.getElementById('cnt-low').textContent=lowC;
+      const lowNames=INVENTORY.filter(i=>i.status==='low').map(i=>i.name).join(', ');
+      document.getElementById('alert-text').textContent=lowC
+        ?`${lowC} insumo(s) con stock bajo: ${lowNames}`
+        :'Todo el inventario está en niveles óptimos ✅';
+      const data=filter==='all'?INVENTORY:INVENTORY.filter(i=>i.status===filter);
+      document.getElementById('inv-tbody').innerHTML=data.map((item,i)=>`
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td style="font-size:12px;color:rgba(28,10,0,0.5)">${item.cat}</td>
+          <td style="font-weight:700;color:${item.status==='ok'?'var(--mint)':'var(--accent)'}">${item.stock}</td>
+          <td style="color:rgba(28,10,0,0.5)">${item.min}</td>
+          <td style="font-size:12px">${item.unit}</td>
+          <td><span class="status-pill ${item.status==='ok'?'paid':'cancelled'}">${item.status==='ok'?'✅ OK':'⚠️ Bajo'}</span></td>
+          <td style="display:flex;gap:6px">
+            <button class="btn btn-ghost" onclick="reponer(${i})">📦 Reponer</button>
+            <button class="btn btn-danger" onclick="eliminar(${i})">🗑</button>
+          </td>
+        </tr>`).join('');
+    }
+    function setFilter(f,el){filter=f;document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderInv();}
+    function reponer(i){const d=filter==='all'?INVENTORY:INVENTORY.filter(x=>x.status===filter);const r=INVENTORY.indexOf(d[i]);INVENTORY[r].stock+=INVENTORY[r].min*2;INVENTORY[r].status='ok';renderInv();showToast(`📦 "${d[i].name}" repuesto`);}
+    function eliminar(i){const d=filter==='all'?INVENTORY:INVENTORY.filter(x=>x.status===filter);INVENTORY.splice(INVENTORY.indexOf(d[i]),1);renderInv();showToast(`🗑 Insumo eliminado`);}
+    function addInsumo(){
+      const name=document.getElementById('i-name').value.trim();
+      const stock=parseFloat(document.getElementById('i-stock').value);
+      const min=parseFloat(document.getElementById('i-min').value)||0;
+      if(!name||isNaN(stock)){showToast('⚠️ Completa nombre y stock');return;}
+      INVENTORY.push({name,cat:document.getElementById('i-cat').value,stock,min,unit:document.getElementById('i-unit').value,status:stock>=min?'ok':'low'});
+      closeModal('modal-insumo');
+      ['i-name','i-stock','i-min'].forEach(id=>document.getElementById(id).value='');
+      renderInv();showToast(`✅ "${name}" agregado`);
+    }
+    renderInv();
+  </script>
+</body>
+</html>

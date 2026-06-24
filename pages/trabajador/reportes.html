@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Reportes - Café-Net UCH | Estadísticas y reportes de ventas de la cafetería universitaria UCH.">
+  <meta name="keywords" content="reportes ventas UCH, estadísticas cafetería, análisis ventas universitario">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Café-Net UCH · Reportes</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+    .stat-card{background:var(--foam);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(28,10,0,0.08);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;}
+    .stat-card::after{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:var(--caramel);opacity:.07;}
+    .stat-icon{font-size:28px;line-height:1;}
+    .stat-value{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1;}
+    .stat-label{font-size:11px;color:rgba(28,10,0,0.45);}
+    .stat-change{font-size:11px;font-weight:600;}
+    .stat-change.up{color:var(--mint);}
+    .card{background:var(--foam);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(28,10,0,0.08);}
+    .card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:16px;}
+    .card-subtitle{font-size:11px;color:rgba(28,10,0,0.4);margin-top:2px;}
+    .report-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+    .filter-tab{padding:9px 20px;border-radius:30px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid rgba(28,10,0,0.12);background:transparent;color:rgba(28,10,0,0.55);transition:all .2s;}
+    .filter-tab:hover{border-color:var(--caramel);color:var(--caramel);}
+    .filter-tab.active{background:var(--primary);border-color:var(--primary);color:var(--primary-txt);font-weight:600;}
+    .report-section{display:none;animation:fadeIn .3s ease;}
+    .report-section.active{display:block;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+    .dashboard-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;}
+    .chart-wrap{height:190px;}
+    .chart-bars{display:flex;align-items:flex-end;gap:10px;height:100%;}
+    .chart-bar-group{display:flex;flex-direction:column;align-items:center;flex:1;gap:6px;height:100%;justify-content:flex-end;}
+    .chart-bar{width:100%;border-radius:6px 6px 0 0;background:var(--caramel);opacity:.85;cursor:pointer;transition:opacity .2s;}
+    .chart-bar:hover{opacity:1;}
+    .chart-bar.accent{background:var(--accent);}
+    .chart-bar.blue{background:var(--worker-blue);}
+    .chart-label{font-size:10px;color:rgba(28,10,0,0.38);}
+    .total-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:13px;border-bottom:1px solid rgba(28,10,0,0.05);}
+    .total-row:last-child{border-bottom:none;}
+    .ranking-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(28,10,0,0.05);}
+    .ranking-item:last-child{border-bottom:none;}
+    .ranking-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--latte);width:28px;}
+    .ranking-icon{width:36px;height:36px;border-radius:9px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:18px;}
+    .ranking-bar-wrap{flex:2;height:6px;background:var(--cream);border-radius:3px;overflow:hidden;}
+    .ranking-bar{height:100%;background:var(--caramel);border-radius:3px;}
+    .cat-bar-row{margin-bottom:14px;}
+    .cat-bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;}
+    .cat-bar-track{height:8px;background:var(--cream);border-radius:4px;overflow:hidden;}
+    .cat-bar-fill{height:100%;border-radius:4px;}
+    .export-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+    .btn{padding:10px 20px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;}
+    .btn-primary{background:var(--primary);color:var(--primary-txt);}
+    .btn-primary:hover{filter:brightness(.88);transform:translateY(-1px);}
+    .btn-ghost{background:transparent;color:var(--espresso);border:1.5px solid rgba(28,10,0,.14);}
+    .btn-ghost:hover{background:rgba(28,10,0,.05);}
+    @media(max-width:1000px){.stats-grid{grid-template-columns:1fr 1fr;}.dashboard-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title"><span>Reportes</span> y Estadísticas</div>
+    </header>
+    <div class="page-content">
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-value">S/ 7,820</div><div class="stat-label">Ventas semanales</div><div class="stat-change up">▲ 11%</div></div>
+        <div class="stat-card"><div class="stat-icon">📆</div><div class="stat-value">S/ 28,450</div><div class="stat-label">Ventas mensuales</div><div class="stat-change up">▲ 8%</div></div>
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">Café del Día</div><div class="stat-label">Producto estrella</div><div class="stat-change up">312 und.</div></div>
+        <div class="stat-card"><div class="stat-icon">⏰</div><div class="stat-value">12–1pm</div><div class="stat-label">Hora pico</div><div class="stat-change up">+35% tráfico</div></div>
+      </div>
+
+      <div class="report-tabs">
+        <button class="filter-tab active" onclick="setTab('ventas',this)">📈 Ventas</button>
+        <button class="filter-tab" onclick="setTab('productos',this)">🍽️ Productos</button>
+        <button class="filter-tab" onclick="setTab('clientes',this)">👥 Clientes</button>
+      </div>
+
+      <!-- VENTAS -->
+      <div class="report-section active" id="tab-ventas">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-title">Ventas por día <span style="font-size:12px;font-weight:400;color:rgba(28,10,0,0.4)">— últimos 7 días</span></div>
+            <div class="chart-wrap"><div class="chart-bars" id="chart-ventas"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Resumen del mes</div>
+            <div class="total-row"><span>Total ventas</span><strong>S/ 28,450</strong></div>
+            <div class="total-row"><span>Promedio diario</span><strong>S/ 1,035</strong></div>
+            <div class="total-row"><span>Día más alto</span><strong>Jueves</strong></div>
+            <div class="total-row"><span>Pedidos totales</span><strong>1,842</strong></div>
+            <div class="total-row"><span>Ticket promedio</span><strong>S/ 7.80</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS -->
+      <div class="report-section" id="tab-productos">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-title">Ranking de productos</div>
+            <div id="ranking-products"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Ventas por categoría</div>
+            <div class="cat-bar-row"><div class="cat-bar-label"><span>☕ Bebidas</span><strong style="color:var(--caramel)">48%</strong></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:48%;background:var(--caramel)"></div></div></div>
+            <div class="cat-bar-row"><div class="cat-bar-label"><span>🍽️ Comidas</span><strong style="color:var(--mint)">30%</strong></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:30%;background:var(--mint)"></div></div></div>
+            <div class="cat-bar-row"><div class="cat-bar-label"><span>🍪 Snacks</span><strong style="color:var(--accent)">14%</strong></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:14%;background:var(--accent)"></div></div></div>
+            <div class="cat-bar-row"><div class="cat-bar-label"><span>⭐ Especiales</span><strong>8%</strong></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:8%;background:var(--espresso)"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENTES -->
+      <div class="report-section" id="tab-clientes">
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-value">61</div><div class="stat-label">Clientes hoy</div><div class="stat-change up">▲ 5%</div></div>
+          <div class="stat-card"><div class="stat-icon">🔁</div><div class="stat-value">68%</div><div class="stat-label">Clientes frecuentes</div><div class="stat-change up">Regresan cada semana</div></div>
+          <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value">420</div><div class="stat-label">Pts canjeados hoy</div><div class="stat-change up">18 canjes</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Afluencia por hora</div>
+          <div class="chart-wrap"><div class="chart-bars" id="chart-horas"></div></div>
+        </div>
+      </div>
+
+      <div class="export-row">
+        <button class="btn btn-primary" onclick="showToast('📄 Generando PDF...')">📄 Exportar PDF</button>
+        <button class="btn btn-ghost" onclick="showToast('📊 Generando Excel...')">📊 Exportar Excel</button>
+        <button class="btn btn-ghost" onclick="showToast('📧 Reporte enviado por email')">📧 Enviar por email</button>
+      </div>
+
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/sidebar.js"></script>
+  <script>
+    buildSidebar('trabajador','reportes');
+    function setTab(tab,el){
+      document.querySelectorAll('.report-section').forEach(s=>s.classList.remove('active'));
+      document.querySelectorAll('.report-tabs .filter-tab').forEach(t=>t.classList.remove('active'));
+      document.getElementById('tab-'+tab).classList.add('active');
+      el.classList.add('active');
+    }
+    const cv=[{day:'Lun',val:820},{day:'Mar',val:1050},{day:'Mié',val:930},{day:'Jue',val:1247},{day:'Vie',val:890},{day:'Sáb',val:650},{day:'Hoy',val:1247}];
+    document.getElementById('chart-ventas').innerHTML=cv.map((d,i)=>`
+      <div class="chart-bar-group">
+        <div class="chart-bar ${i===6?'accent':''}" style="height:${Math.round(d.val/1300*160)}px" title="S/ ${d.val}" onclick="showToast('${d.day}: S/ ${d.val}')"></div>
+        <div class="chart-label">${d.day}</div>
+      </div>`).join('');
+    const prods=[
+      {name:'Café del Día',sales:312,emoji:'☕'},
+      {name:'Pan con huevo revuelto',sales:280,emoji:'🍳'},
+      {name:'Pan con pollo',sales:241,emoji:'🥪'},
+      {name:'Pan con salchicha huachana',sales:198,emoji:'🌭'}
+    ];
+    document.getElementById('ranking-products').innerHTML=prods.map((p,i)=>`
+      <div class="ranking-item">
+        <div class="ranking-num">${i+1}</div>
+        <div class="ranking-icon">${p.emoji}</div>
+        <div style="flex:1"><strong style="font-size:13px">${p.name}</strong></div>
+        <div class="ranking-bar-wrap"><div class="ranking-bar" style="width:${Math.round(p.sales/312*100)}%"></div></div>
+        <div style="font-size:12px;font-weight:700;width:36px;text-align:right">${p.sales}</div>
+      </div>`).join('');
+    const ch=[{h:'7am',v:120},{h:'8am',v:340},{h:'9am',v:280},{h:'10am',v:190},{h:'11am',v:310},{h:'12pm',v:520},{h:'1pm',v:480},{h:'2pm',v:350},{h:'3pm',v:220},{h:'4pm',v:280},{h:'5pm',v:190},{h:'6pm',v:140}];
+    document.getElementById('chart-horas').innerHTML=ch.map((d,i)=>`
+      <div class="chart-bar-group">
+        <div class="chart-bar blue ${i===5?'accent':''}" style="height:${Math.round(d.v/520*160)}px" title="${d.h}: ${d.v}"></div>
+        <div class="chart-label">${d.h}</div>
+      </div>`).join('');
+  </script>
+</body>
+</html>

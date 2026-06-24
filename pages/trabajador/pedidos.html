@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Gestión de Pedidos - Café-Net UCH | Administra y gestiona todos los pedidos de la cafetería UCH.">
+  <meta name="keywords" content="gestión pedidos UCH, administrar pedidos cafetería, trabajador UCH">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Café-Net UCH · Pedidos</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .card{background:var(--foam);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(28,10,0,0.08);}
+    .filter-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+    .filter-tab{padding:8px 18px;border-radius:30px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid rgba(28,10,0,0.12);background:transparent;color:rgba(28,10,0,0.55);transition:all .2s;}
+    .filter-tab:hover{border-color:var(--caramel);color:var(--caramel);}
+    .filter-tab.active{background:var(--primary);border-color:var(--primary);color:var(--primary-txt);font-weight:600;}
+    .page-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap;}
+    .table-wrap{overflow-x:auto;}
+    table{width:100%;border-collapse:collapse;}
+    thead th{text-align:left;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(28,10,0,0.38);padding:0 13px 14px;border-bottom:1.5px solid rgba(28,10,0,0.07);}
+    tbody tr{transition:background .15s;cursor:pointer;}
+    tbody tr:hover td{background:var(--cream);}
+    tbody td{padding:13px;font-size:13px;border-bottom:1px solid rgba(28,10,0,0.05);}
+    .order-id{font-weight:700;color:var(--caramel);font-size:12px;}
+    .status-pill{padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+    .status-pill.paid{background:rgba(42,157,143,0.12);color:var(--mint);}
+    .status-pill.pending{background:rgba(196,122,43,0.12);color:var(--caramel);}
+    .status-pill.cancelled{background:rgba(212,83,26,0.10);color:var(--accent);}
+    .btn{padding:9px 18px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;text-decoration:none;}
+    .btn-primary{background:var(--primary);color:var(--primary-txt);}
+    .btn-primary:hover{filter:brightness(.88);}
+    .btn-ghost{background:transparent;color:var(--espresso);border:1.5px solid rgba(28,10,0,.14);}
+    .btn-ghost:hover{background:rgba(28,10,0,.05);}
+    .empty-state{text-align:center;padding:40px;color:rgba(28,10,0,0.38);}
+    .empty-icon{font-size:40px;margin-bottom:10px;}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">Gestión de <span>Pedidos</span></div>
+      <a href="nueva-venta.html" class="btn btn-primary">+ Nuevo pedido</a>
+    </header>
+    <div class="page-content">
+      <div class="page-toolbar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setFilter('all',this)">Todos</button>
+          <button class="filter-tab" onclick="setFilter('pending',this)">⏳ Pendientes</button>
+          <button class="filter-tab" onclick="setFilter('paid',this)">✅ Pagados</button>
+          <button class="filter-tab" onclick="setFilter('cancelled',this)">❌ Cancelados</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Estado</th><th>Hora</th><th>Acción</th></tr></thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/sidebar.js"></script>
+  <script>
+    buildSidebar('trabajador','pedidos');
+    let filter='all';
+    const labels={paid:'Pagado',pending:'Pendiente',cancelled:'Cancelado'};
+    function render(){
+      const data=filter==='all'?ORDERS_DATA:ORDERS_DATA.filter(o=>o.status===filter);
+      document.getElementById('orders-tbody').innerHTML=data.length
+        ?data.map((o,i)=>`
+          <tr>
+            <td><span class="order-id">${o.id}</span></td>
+            <td>${o.client}</td>
+            <td style="font-size:12px;color:rgba(28,10,0,0.6);max-width:180px">${o.products}</td>
+            <td><strong>S/ ${o.total.toFixed(2)}</strong></td>
+            <td><span class="status-pill ${o.status}">${labels[o.status]}</span></td>
+            <td style="color:rgba(28,10,0,0.45)">${o.time}</td>
+            <td>${o.status==='pending'
+              ?`<button class="btn btn-primary" style="padding:5px 12px;font-size:11px" onclick="markPaid(${i})">✓ Marcar pagado</button>`
+              :o.status==='paid'
+                ?`<button class="btn btn-ghost" style="padding:5px 12px;font-size:11px" onclick="showToast('🧾 Recibo ${o.id}')">Reimprimir</button>`
+                :'—'
+            }</td>
+          </tr>`).join('')
+        :'<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📭</div><p>No hay pedidos</p></div></td></tr>';
+    }
+    function setFilter(f,el){filter=f;document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
+    function markPaid(idx){
+      const data=filter==='all'?ORDERS_DATA:ORDERS_DATA.filter(o=>o.status===filter);
+      const real=ORDERS_DATA.indexOf(data[idx]);
+      if(real>=0)ORDERS_DATA[real].status='paid';
+      render();showToast('✅ Pedido marcado como pagado');
+    }
+    render();
+  </script>
+</body>
+</html>

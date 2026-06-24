@@ -1,0 +1,436 @@
+{
+  "cafeteria": {
+    "nombre": "Café-Net Universitario",
+    "universidad": "Universidad de Ciencias y Humanidades",
+    "sede": "Los Olivos, Lima",
+    "horario": "Lunes a Viernes: 7:00am – 7:00pm",
+    "contacto": "cafenet@uch.edu.pe"
+  },
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Café del Día",
+      "categoria": "bebida",
+      "precio": 1.50,
+      "emoji": "☕",
+      "descripcion": "Espresso doble con agua caliente. Clásico e intenso.",
+      "disponible": true,
+      "popular": true,
+      "imagen": "img/productos/cafeamericano.jpg"
+    },
+    {
+      "id": 2,
+      "nombre": "Pan con huevo revuelto",
+      "categoria": "panes",
+      "precio": 1.50,
+      "emoji": "🍳",
+      "descripcion": "Pan tostado con huevo revuelto, cebolla y tomate fresco.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/panhuevorevuelto.jpg"
+    },
+    {
+      "id": 3,
+      "nombre": "Pan con pollo",
+      "categoria": "panes",
+      "precio": 3.00,
+      "emoji": "🥪",
+      "descripcion": "Pan relleno con pollo desmenuzado y salsa especial.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/panconpollo.jpg"
+    },
+    {
+      "id": 4,
+      "nombre": "Pan con salchicha huachana",
+      "categoria": "panes",
+      "precio": 2.00,
+      "emoji": "🌭",
+      "descripcion": "Pan con salchicha estilo huachana, salsa criolla y papita frita.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/panconsalchichahuachana.jpg"
+    }
+    ,
+    {
+      "id": 5,
+      "nombre": "Emoliente",
+      "categoria": "bebida",
+      "precio": 1.50,
+      "emoji": "🍵",
+      "descripcion": "Bebida tradicional nutritiva.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/emoliente.jpg"
+    },
+    {
+      "id": 6,
+      "nombre": "Quinua",
+      "categoria": "bebida",
+      "precio": 1.50,
+      "emoji": "🥣",
+      "descripcion": "Bebida de quinua caliente o fría.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/quinua.jpg"
+    }
+    ,
+    {
+      "id": 7,
+      "nombre": "Pan con jamónada",
+      "categoria": "panes",
+      "precio": 1.50,
+      "emoji": "🥪",
+      "descripcion": "Pan con jamón estilo tradicional.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/panconjamonada.jpg"
+    },
+    {
+      "id": 8,
+      "nombre": "Pan con Aceituna",
+      "categoria": "panes",
+      "precio": 1.50,
+      "emoji": "🥖",
+      "descripcion": "Pan relleno con aceitunas y aderezo casero.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/panconaceituna.png"
+    },
+    {
+      "id": 9,
+      "nombre": "Pan con queso fresco",
+      "categoria": "panes",
+      "precio": 1.50,
+      "emoji": "🧀",
+      "descripcion": "Pan con queso fresco y hierbas.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/panconquesofresco.jpg"
+    },
+    {
+      "id": 10,
+      "nombre": "Pan con palta",
+      "categoria": "panes",
+      "precio": 1.50,
+      "emoji": "🥑",
+      "descripcion": "Pan con palta fresca y limón.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/panconpalta.jpg"
+    },
+    {
+      "id": 11,
+      "nombre": "Lomo Saltado",
+      "categoria": "comida",
+      "precio": 25.00,
+      "emoji": "🍛",
+      "descripcion": "Trozos de carne salteados con cebolla, tomate y papas fritas.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/lomosaltado.png"
+    },
+    {
+      "id": 12,
+      "nombre": "Ají de Gallina",
+      "categoria": "comida",
+      "precio": 20.00,
+      "emoji": "🍲",
+      "descripcion": "Suave ají de gallina con pollo deshilachado y papas.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/ajidegallina.jpg"
+    },
+    {
+      "id": 13,
+      "nombre": "Ceviche de Pescado",
+      "categoria": "comida",
+      "precio": 22.00,
+      "emoji": "🐟",
+      "descripcion": "Ceviche peruano de pescado fresco con limón y ají.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/cevichedepescado.jpg"
+    },
+    {
+      "id": 14,
+      "nombre": "Seco de Res con Frijoles",
+      "categoria": "comida",
+      "precio": 22.00,
+      "emoji": "🥘",
+      "descripcion": "Seco de res tierno servido con frijoles y arroz.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/secoderesconfrejoles.png"
+    },
+    {
+      "id": 15,
+      "nombre": "Pescado a la Chorrillana",
+      "categoria": "comida",
+      "precio": 22.00,
+      "emoji": "🐟",
+      "descripcion": "Pescado con salsa chorrillana de cebolla y tomate.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/pescadoalachorrillana.jpg"
+    },
+    {
+      "id": 16,
+      "nombre": "Arroz Chaufa de Cerdo",
+      "categoria": "comida",
+      "precio": 19.00,
+      "emoji": "🍚",
+      "descripcion": "Arroz chaufa con cerdo, cebolla y salsa de soja.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/arrozchaufadecerdo.jpg"
+    },
+    {
+      "id": 17,
+      "nombre": "Tallarines Verdes con Milanesa",
+      "categoria": "comida",
+      "precio": 18.00,
+      "emoji": "🍝",
+      "descripcion": "Tallarines verdes acompañados de una milanesa dorada.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/tallarinverdeconmilanesa.jpg"
+    },
+    {
+      "id": 18,
+      "nombre": "Champiñones Saltados",
+      "categoria": "comida",
+      "precio": 20.00,
+      "emoji": "🍄",
+      "descripcion": "Champiñones frescos salteados con cebolla y ajo.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/champiñonessalteados.jpg"
+    },
+    {
+      "id": 19,
+      "nombre": "Ají de Champiñones",
+      "categoria": "comida",
+      "precio": 15.00,
+      "emoji": "🍲",
+      "descripcion": "Ají rojo con champiñones frescos y papas.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/ajidechampiñones.jpg"
+    },
+    {
+      "id": 20,
+      "nombre": "Ceviche de Champiñones",
+      "categoria": "comida",
+      "precio": 19.00,
+      "emoji": "🍤",
+      "descripcion": "Ceviche vegetariano de champiñones con limón y ají.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/cevichedechampiñones.jpg"
+    },
+    {
+      "id": 21,
+      "nombre": "Seco de Res con Yuca",
+      "categoria": "comida",
+      "precio": 22.00,
+      "emoji": "🥔",
+      "descripcion": "Seco de res servido con yuca frita y frijoles.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/secoderesconyuca.jpg"
+    },
+    {
+      "id": 22,
+      "nombre": "Chaufa Champiñones",
+      "categoria": "comida",
+      "precio": 24.00,
+      "emoji": "🍚",
+      "descripcion": "Arroz chaufa preparado con quinua y champiñones frescos.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/chaufaquinua.jpg"
+    },
+    {
+      "id": 23,
+      "nombre": "Tallarines Verdes Integrales con Milanesa",
+      "categoria": "comida",
+      "precio": 15.00,
+      "emoji": "🍝",
+      "descripcion": "Tallarines integrales verdes acompañados de milanesa.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/tallarinverdeintegralconmilanesa.jpg"
+    },
+    {
+      "id": 24,
+      "nombre": "Solterito",
+      "categoria": "ensalada",
+      "precio": 10.00,
+      "emoji": "🥗",
+      "descripcion": "Ensalada solterito (250 gr) con papas, queso fresco y ají.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/ensaladasolterito.jpg"
+    },
+    {
+      "id": 25,
+      "nombre": "Capresse",
+      "categoria": "ensalada",
+      "precio": 9.00,
+      "emoji": "🍅",
+      "descripcion": "Ensalada Capresse (250 gr) con tomate, mozzarella y albahaca.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/ensaladacapresse.jpg"
+    },
+    {
+      "id": 26,
+      "nombre": "Salpicón",
+      "categoria": "ensalada",
+      "precio": 7.00,
+      "emoji": "🥬",
+      "descripcion": "Ensalada salpicón (250 gr) con verduras mixtas y vinagreta.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/ensaladasalpicon.jpg"
+    },
+    {
+      "id": 27,
+      "nombre": "Fresca",
+      "categoria": "ensalada",
+      "precio": 7.00,
+      "emoji": "🥒",
+      "descripcion": "Ensalada fresca (250 gr) con lechuga, tomate, cebolla y limón.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/ensaladafresca.jpg"    },
+    {
+      "id": 28,
+      "nombre": "Pollo",
+      "categoria": "proteinas",
+      "precio": 12.00,
+      "emoji": "🍗",
+      "descripcion": "Pollo a la brasa o grillado. Opción: Porción regular (S/ 12) o media (S/ 7).",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/pollo.jpg"
+    },
+    {
+      "id": 29,
+      "nombre": "Bisteck",
+      "categoria": "proteinas",
+      "precio": 12.00,
+      "emoji": "🥩",
+      "descripcion": "Bisteck a la parrilla tierno y jugoso. Opción: Porción regular (S/ 12) o media (S/ 7).",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/bistec.jpg"
+    },
+    {
+      "id": 30,
+      "nombre": "Pescado",
+      "categoria": "proteinas",
+      "precio": 14.00,
+      "emoji": "🐟",
+      "descripcion": "Pescado frito o a la parrilla. Opción: Porción regular (S/ 14) o media (S/ 9).",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/pescado.jpg"
+    },
+    {
+      "id": 31,
+      "nombre": "Keke de Vainilla",
+      "categoria": "postre",
+      "precio": 4.00,
+      "emoji": "🍰",
+      "descripcion": "Delicioso keke casero de vainilla esponjoso y suave.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/kekevainilla.jpg"
+    },
+    {
+      "id": 32,
+      "nombre": "Keke de Chocolate",
+      "categoria": "postre",
+      "precio": 4.50,
+      "emoji": "🍫",
+      "descripcion": "Keke de chocolate intenso y jugoso con cobertura de chocolate.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/kekechocolate.jpg"
+    },
+    {
+      "id": 33,
+      "nombre": "Gelatina",
+      "categoria": "postre",
+      "precio": 2.50,
+      "emoji": "🍮",
+      "descripcion": "Gelatina fresca en diversos sabores. Opción: Sabor a elegir del día.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/gelatina.jpg"
+    },
+    {
+      "id": 34,
+      "nombre": "Tres Leches en Vaso",
+      "categoria": "postre",
+      "precio": 5.00,
+      "emoji": "🥛",
+      "descripcion": "Clásico tres leches frío servido en vaso. Esponjoso y delicioso.",
+      "disponible": true,
+      "popular": false,
+      "imagen": "img/productos/treslechesvaso.jpg"
+    }
+  ],
+  "promociones": [
+    {
+      "id": 1,
+      "nombre": "Combo Matutino",
+      "descripcion": "Café del Día + pan con huevo revuelto. Ideal para comenzar el día.",
+      "descuento": 15,
+      "tipo": "combo",
+      "emoji": "🌅",
+      "desde": "01/06/2025",
+      "hasta": "30/06/2025"
+    },
+    {
+      "id": 2,
+      "nombre": "Happy Coffee Hour",
+      "descripcion": "Café del Día a mitad de precio de 3pm a 5pm.",
+      "descuento": 50,
+      "tipo": "coffee",
+      "emoji": "☕",
+      "desde": "Lun–Vie",
+      "hasta": "3pm – 5pm"
+    },
+    {
+      "id": 3,
+      "nombre": "Dúo de Panes",
+      "descripcion": "Llévate dos panes con pollo y paga uno solo.",
+      "descuento": 33,
+      "tipo": "special",
+      "emoji": "🥪",
+      "desde": "Diario",
+      "hasta": "2pm – cierre"
+    },
+    {
+      "id": 4,
+      "nombre": "Semana del Estudiante",
+      "descripcion": "Descuento especial en pedidos UCH con cualquier pan y café.",
+      "descuento": 20,
+      "tipo": "special",
+      "emoji": "🎓",
+      "desde": "01/06/2025",
+      "hasta": "07/06/2025"
+    }
+  ],
+  "estadisticas": {
+    "estudiantesActivos": 500,
+    "pedidosDiarios": 84,
+    "productosEnCarta": 30,
+    "valoracionPromedio": 4.8,
+    "precioCombo": 7.50,
+    "ventasDiarias": 1247
+  }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Dashboard - Café-Net UCH | Panel de control de ventas y pedidos para el personal de la cafetería UCH.">
+  <meta name="keywords" content="dashboard cafetería UCH, panel control ventas, trabajador cafetería">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Café-Net UCH · Dashboard</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+    .stat-card{background:var(--foam);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(28,10,0,0.08);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;}
+    .stat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(28,10,0,0.13);}
+    .stat-card::after{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:var(--caramel);opacity:.07;}
+    .stat-icon{font-size:28px;line-height:1;}
+    .stat-value{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;line-height:1;}
+    .stat-label{font-size:12px;color:rgba(28,10,0,0.45);font-weight:500;}
+    .stat-change{font-size:11px;font-weight:600;}
+    .stat-change.up{color:var(--mint);}
+    .stat-change.down{color:var(--accent);}
+    .dashboard-grid{display:grid;grid-template-columns:1fr 320px;gap:22px;}
+    .card{background:var(--foam);border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(28,10,0,0.08);}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+    .card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
+    .card-subtitle{font-size:11px;color:rgba(28,10,0,0.4);margin-top:2px;}
+    .chart-wrap{height:190px;}
+    .chart-bars{display:flex;align-items:flex-end;gap:10px;height:100%;}
+    .chart-bar-group{display:flex;flex-direction:column;align-items:center;flex:1;gap:6px;height:100%;justify-content:flex-end;}
+    .chart-bar{width:100%;border-radius:6px 6px 0 0;transition:height .6s cubic-bezier(.34,1.56,.64,1);background:var(--caramel);opacity:.85;cursor:pointer;}
+    .chart-bar:hover{opacity:1;}
+    .chart-bar.accent{background:var(--accent);}
+    .chart-label{font-size:10px;color:rgba(28,10,0,0.38);}
+    .order-list{display:flex;flex-direction:column;gap:10px;}
+    .order-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;background:var(--cream);cursor:pointer;transition:background .2s;}
+    .order-item:hover{background:var(--latte);}
+    .order-avatar{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+    .order-info{flex:1;}
+    .order-info strong{font-size:13px;font-weight:600;display:block;}
+    .order-info span{font-size:11px;color:rgba(28,10,0,0.45);}
+    .order-amount{font-weight:700;font-size:13px;}
+    .top-product{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(28,10,0,0.05);}
+    .top-product:last-child{border-bottom:none;}
+    .top-product-rank{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--latte);width:24px;}
+    .top-product-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--cream);}
+    .top-product-info{flex:1;}
+    .top-product-info strong{font-size:12px;font-weight:600;display:block;}
+    .top-product-info span{font-size:10px;color:rgba(28,10,0,0.4);}
+    .top-product-bar{flex:2;height:5px;background:var(--cream);border-radius:3px;overflow:hidden;}
+    .top-product-bar-fill{height:100%;background:var(--caramel);border-radius:3px;}
+    .top-product-sales{font-size:11px;font-weight:700;width:30px;text-align:right;}
+    .promo-cta{background:linear-gradient(135deg,#1C0A00,#3B1A08)!important;color:var(--cream);text-align:center;padding:28px;margin-top:22px;}
+    .promo-cta h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:8px;}
+    .promo-cta p{font-size:13px;opacity:.7;margin-bottom:16px;line-height:1.5;}
+    .btn{padding:9px 18px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;text-decoration:none;}
+    .btn-primary{background:var(--primary);color:var(--primary-txt);}
+    .btn-primary:hover{filter:brightness(.88);transform:translateY(-1px);}
+    .btn-ghost{background:transparent;color:var(--espresso);border:1.5px solid rgba(28,10,0,.14);}
+    .btn-ghost:hover{background:rgba(28,10,0,.05);}
+    @media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr);}.dashboard-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">Panel de <span>Control</span></div>
+      <div class="search-box"><span>🔍</span><input type="text" placeholder="Buscar pedido..."></div>
+      <a href="nueva-venta.html" class="btn btn-primary">+ Nueva venta</a>
+      <button class="notif-btn" onclick="showToast('🔔 3 pedidos pendientes')">🔔<span class="notif-dot"></span></button>
+    </header>
+    <div class="page-content">
+
+      <div class="stats-grid">
+        <div class="stat-card" onclick="showToast('💰 Detalle de ventas')">
+          <div class="stat-icon">💰</div><div class="stat-value">S/ 1,247</div>
+          <div class="stat-label">Ventas de hoy</div><div class="stat-change up">▲ 14% vs ayer</div>
+        </div>
+        <div class="stat-card" onclick="location.href='pedidos.html'">
+          <div class="stat-icon">🧾</div><div class="stat-value">84</div>
+          <div class="stat-label">Pedidos hoy</div><div class="stat-change up">▲ 7%</div>
+        </div>
+        <div class="stat-card" onclick="showToast('👥 61 clientes únicos hoy')">
+          <div class="stat-icon">👥</div><div class="stat-value">61</div>
+          <div class="stat-label">Clientes únicos</div><div class="stat-change up">▲ 5%</div>
+        </div>
+        <div class="stat-card" onclick="location.href='inventario.html'">
+          <div class="stat-icon">⚠️</div><div class="stat-value">3</div>
+          <div class="stat-label">Stock bajo</div><div class="stat-change down">Revisar ahora</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div>
+          <div class="card" style="margin-bottom:22px">
+            <div class="card-header">
+              <div><div class="card-title">Ventas de la semana</div><div class="card-subtitle">Ingresos diarios en soles</div></div>
+              <a href="reportes.html" class="btn btn-ghost" style="font-size:12px">Ver reportes</a>
+            </div>
+            <div class="chart-wrap"><div class="chart-bars" id="chart"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">Pedidos recientes</div><div class="card-subtitle">Últimas transacciones</div></div>
+              <a href="pedidos.html" class="btn btn-ghost" style="font-size:12px">Ver todos</a>
+            </div>
+            <div class="order-list" id="recent-orders"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Top Productos</div><div class="card-subtitle">Más vendidos hoy</div></div></div>
+            <div id="top-products"></div>
+          </div>
+          <div class="card promo-cta">
+            <div style="font-size:32px;margin-bottom:10px">🎉</div>
+            <h3>Promo activa</h3>
+            <p>Café del Día + Pan con huevo disponible a precio especial hasta las 2pm</p>
+            <a href="promociones.html" class="btn btn-primary">Ver promociones</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/ajax.js"></script>
+  <script src="../../js/sidebar.js"></script>
+  <script>
+    buildSidebar('trabajador','dashboard');
+    const chartData=[{day:'Lun',val:820},{day:'Mar',val:1050},{day:'Mié',val:930},{day:'Jue',val:1247},{day:'Vie',val:0},{day:'Sáb',val:0},{day:'Dom',val:0}];
+    document.getElementById('chart').innerHTML=chartData.map((d,i)=>`
+      <div class="chart-bar-group">
+        <div class="chart-bar ${i===3?'accent':''}" style="height:${d.val?Math.round(d.val/1300*160):4}px" title="S/ ${d.val}" onclick="showToast('${d.day}: S/ ${d.val}')"></div>
+        <div class="chart-label">${d.day}</div>
+      </div>`).join('');
+    const col={paid:'#dff0ed',pending:'#fef9e7',cancelled:'#fee8e0'},em={paid:'✅',pending:'⏳',cancelled:'❌'};
+    document.getElementById('recent-orders').innerHTML=ORDERS_DATA.slice(0,5).map(o=>`
+      <div class="order-item" onclick="location.href='pedidos.html'">
+        <div class="order-avatar" style="background:${col[o.status]}">${em[o.status]}</div>
+        <div class="order-info"><strong>${o.client} <span style="color:var(--caramel);font-size:11px">${o.id}</span></strong><span>${o.products}</span></div>
+        <div style="text-align:right"><div class="order-amount">S/ ${o.total.toFixed(2)}</div><div style="font-size:10px;color:rgba(28,10,0,0.4)">${o.time}</div></div>
+      </div>`).join('');
+    const tops=[
+      {name:'Café del Día',cat:'Bebida',sales:42,emoji:'☕'},
+      {name:'Pan con huevo revuelto',cat:'Comida',sales:34,emoji:'🍳'},
+      {name:'Pan con pollo',cat:'Comida',sales:28,emoji:'🥪'},
+      {name:'Pan con salchicha huachana',cat:'Comida',sales:22,emoji:'🌭'}
+    ];
+    document.getElementById('top-products').innerHTML=tops.map((t,i)=>`
+      <div class="top-product">
+        <div class="top-product-rank">${i+1}</div>
+        <div class="top-product-icon">${t.emoji}</div>
+        <div class="top-product-info"><strong>${t.name}</strong><span>${t.cat}</span></div>
+        <div class="top-product-bar"><div class="top-product-bar-fill" style="width:${Math.round(t.sales/42*100)}%"></div></div>
+        <div class="top-product-sales">${t.sales}</div>
+      </div>`).join('');
+  </script>
+</body>
+</html>

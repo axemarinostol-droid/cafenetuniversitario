@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Mis Puntos - Café-Net UCH | Acumula puntos y canjea recompensas exclusivas para estudiantes UCH.">
+  <meta name="keywords" content="puntos cafetería UCH, recompensas estudiante UCH, canjear puntos café">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Café-Net UCH · Mis Puntos</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .puntos-hero{text-align:center;background:linear-gradient(135deg,#1C0A00,#3B1A08);border-radius:16px;padding:36px;color:var(--cream);margin-bottom:28px;}
+    .puntos-circle{display:inline-flex;flex-direction:column;align-items:center;width:130px;height:130px;border-radius:50%;border:4px solid var(--caramel);justify-content:center;margin-bottom:16px;background:rgba(255,255,255,0.05);}
+    .puntos-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;line-height:1;color:var(--latte);}
+    .puntos-unit{font-size:11px;opacity:.6;}
+    .puntos-level{font-size:15px;font-weight:600;margin-bottom:6px;}
+    .puntos-next{font-size:12px;opacity:.65;margin-bottom:16px;}
+    .puntos-bar-wrap{max-width:320px;margin:0 auto;}
+    .puntos-bar{height:8px;background:rgba(255,255,255,0.12);border-radius:4px;overflow:hidden;}
+    .puntos-bar-fill{height:100%;background:var(--caramel);border-radius:4px;transition:width 1s ease;}
+    .rewards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;}
+    .reward-card{background:var(--foam);border-radius:16px;padding:18px;box-shadow:var(--soft-shadow);text-align:center;transition:all .25s;border:2px solid transparent;}
+    .reward-card:hover{transform:translateY(-3px);box-shadow:var(--card-shadow);border-color:var(--caramel);}
+    .reward-icon{font-size:36px;margin-bottom:10px;}
+    .reward-name{font-weight:700;font-size:14px;margin-bottom:4px;}
+    .reward-desc{font-size:11px;color:rgba(28,10,0,0.5);margin-bottom:12px;}
+    .reward-cost{display:inline-block;background:rgba(196,122,43,0.12);color:var(--caramel);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px;}
+    .reward-btn{display:block;width:100%;padding:7px;background:var(--caramel);color:var(--espresso);border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+    .reward-btn:hover{filter:brightness(.88);}
+    .reward-btn:disabled{background:rgba(28,10,0,0.1);color:rgba(28,10,0,0.35);cursor:not-allowed;}
+    .history-item{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--cream);border-radius:10px;margin-bottom:8px;}
+    .history-icon{font-size:20px;width:36px;text-align:center;}
+    .history-info{flex:1;}
+    .history-info strong{font-size:13px;font-weight:600;display:block;}
+    .history-info span{font-size:11px;color:rgba(28,10,0,0.45);}
+    .history-pts{font-weight:700;color:var(--mint);}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">Mis <span>Puntos</span></div>
+      <button class="btn btn-ghost" onclick="showToast('📋 Historial completo próximamente')">Ver historial</button>
+    </header>
+    <div class="page-content">
+
+      <div class="puntos-hero">
+        <div class="puntos-circle">
+          <span class="puntos-num" id="puntos-num">—</span>
+          <span class="puntos-unit">puntos</span>
+        </div>
+        <div class="puntos-level">Nivel: ☕ <strong>Café Lover</strong></div>
+        <div class="puntos-next">Te faltan <span id="pts-faltantes">—</span> puntos para alcanzar <strong>Gold 🥇</strong></div>
+        <div class="puntos-bar-wrap">
+          <div class="puntos-bar"><div class="puntos-bar-fill" id="pts-bar" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px"><span>0</span><span>300 pts (Gold)</span></div>
+        </div>
+      </div>
+
+      <div class="section-title">Historial reciente</div>
+      <div style="margin-bottom:28px">
+        <div class="history-item"><div class="history-icon">☕</div><div class="history-info"><strong>Café del Día x2</strong><span>Ayer · Pedido #0074</span></div><div class="history-pts">+9 pts</div></div>
+        <div class="history-item"><div class="history-icon">🍳</div><div class="history-info"><strong>Pan con huevo revuelto</strong><span>Lunes · Pedido #0069</span></div><div class="history-pts">+10 pts</div></div>
+        <div class="history-item"><div class="history-icon">🥪</div><div class="history-info"><strong>Pan con pollo</strong><span>Viernes · Pedido #0060</span></div><div class="history-pts">+7 pts</div></div>
+      </div>
+
+      <div class="section-title">Canjea tus puntos</div>
+      <div class="rewards-grid" id="rewards-grid"></div>
+
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/sidebar.js"></script>
+  <script>
+    const session = buildSidebar('estudiante','puntos');
+    let puntos = session ? session.user.puntos : 0;
+
+    function renderPuntos() {
+      document.getElementById('puntos-num').textContent   = puntos;
+      const falt = Math.max(0, 300 - puntos);
+      document.getElementById('pts-faltantes').textContent = falt;
+      document.getElementById('pts-bar').style.width = Math.min(100, Math.round(puntos/300*100)) + '%';
+      renderRewards();
+    }
+
+    function renderRewards() {
+      document.getElementById('rewards-grid').innerHTML = REWARDS.map(r=>`
+        <div class="reward-card">
+          <div class="reward-icon">${r.icon}</div>
+          <div class="reward-name">${r.name}</div>
+          <div class="reward-desc">${r.desc}</div>
+          <div class="reward-cost">⭐ ${r.cost} puntos</div>
+          <button class="reward-btn" ${puntos>=r.cost?'':'disabled'} onclick="canjear('${r.id}',${r.cost},'${r.name}')">
+            ${puntos>=r.cost?'Canjear':'Puntos insuficientes'}
+          </button>
+        </div>`).join('');
+    }
+
+    function canjear(id, cost, name) {
+      if (puntos < cost) return;
+      puntos -= cost;
+      if (session) {
+        session.user.puntos = puntos;
+        saveSession('estudiante', session.user);
+      }
+      renderPuntos();
+      showToast(`🎉 ¡Canjeaste "${name}"! −${cost} puntos`);
+    }
+
+    renderPuntos();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Ayuda - Café-Net UCH | Centro de ayuda, preguntas frecuentes y soporte del sistema de cafetería UCH.">
+  <meta name="keywords" content="ayuda cafetería UCH, FAQ pedidos, soporte estudiantes UCH">
+  <meta name="author" content="Equipo Café-Net UCH">
+  <meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Café-Net UCH · Ayuda</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .faq-item{border-bottom:1px solid rgba(28,10,0,0.07);}
+    .faq-q{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:600;font-size:14px;cursor:pointer;user-select:none;}
+    .faq-q:hover{color:var(--caramel);}
+    .faq-q .arrow{transition:transform .25s;font-size:12px;}
+    .faq-q.open .arrow{transform:rotate(180deg);}
+    .faq-a{display:none;padding:0 0 14px;font-size:13px;color:rgba(28,10,0,0.6);line-height:1.6;}
+    .faq-a.open{display:block;}
+    .contact-card{background:linear-gradient(135deg,#1C0A00,#3B1A08);border-radius:16px;padding:28px;color:var(--cream);margin-top:28px;text-align:center;}
+    .contact-card h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;}
+    .contact-card p{font-size:13px;opacity:.7;margin-bottom:20px;}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">Centro de <span>Ayuda</span></div>
+    </header>
+    <div class="page-content">
+      <div style="max-width:600px">
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title" style="margin-bottom:20px">❓ Preguntas frecuentes</div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">¿Cómo acumulo puntos? <span class="arrow">▼</span></div>
+            <div class="faq-a">Cada sol que gastas en la cafetería te da 1 punto. Los combos especiales dan puntos dobles. Los puntos se acreditan automáticamente al confirmar tu pedido.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">¿Cómo canjeo mis puntos? <span class="arrow">▼</span></div>
+            <div class="faq-a">Ve a la sección "Mis Puntos", elige la recompensa que desees y presiona "Canjear". El beneficio se aplica en tu próximo pedido automáticamente.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">¿Puedo hacer pedidos por adelantado? <span class="arrow">▼</span></div>
+            <div class="faq-a">Sí. Realiza tu pedido desde la app y recógelo cuando esté listo, sin hacer cola en la caja.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">¿Qué métodos de pago acepta la cafetería? <span class="arrow">▼</span></div>
+            <div class="faq-a">Aceptamos efectivo, Yape y Plin. Próximamente también tarjetas de débito/crédito.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">¿Puedo cancelar un pedido? <span class="arrow">▼</span></div>
+            <div class="faq-a">Puedes cancelar un pedido solo si aún está en estado "En preparación". Una vez listo, no es posible cancelarlo. Contacta al personal de la cafetería.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">¿Mis puntos tienen vencimiento? <span class="arrow">▼</span></div>
+            <div class="faq-a">Los puntos tienen validez de 6 meses desde que fueron acumulados. Asegúrate de canjearlos antes de que venzan.</div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div style="font-size:36px;margin-bottom:12px">📬</div>
+          <h3>¿Necesitas más ayuda?</h3>
+          <p>Nuestro equipo está disponible de lunes a viernes de 7am a 7pm.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="showToast('📧 cafenet@uch.edu.pe')">Enviar email</button>
+            <button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.3)" onclick="showToast('📞 Anexo 301 — Cafetería UCH')">Llamar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/sidebar.js"></script>
+  <script>
+    buildSidebar('estudiante','ayuda');
+    function toggleFaq(el) {
+      el.classList.toggle('open');
+      el.nextElementSibling.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
